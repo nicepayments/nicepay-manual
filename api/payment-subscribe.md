@@ -145,6 +145,8 @@ Content-type: application/json
 | mallUserId    | String |      | 20   | 상점에서 관리하는 사용자 아이디 |
 | status        | String | O    | 10   | 빌키확정 결과<br>issued : 발급 / failed : 실패 |
 | messageSource | String | O    | 10   | 결과 출처<br>nicepay / external |
+| signature     | String |      | 256  | 위변조 검증 데이터<br>- 빌키확정 성공(`resultCode`가 `0000`)시에만 리턴됩니다.<br>- 생성규칙 : hex(sha256(tid + bid + ediDate + SecretKey))<br>- 데이터 유효성 검증을 위해, 가맹점 수준에서 비교하는 로직 구현 권고<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다. |
+| ediDate       | String |      | -    | 응답전문생성일시<br>ISO 8601 형식<br>- 빌키확정 성공시에만 리턴됩니다. |
 
 <br>
 
@@ -156,7 +158,7 @@ Content-type: application/json
 
 ### 빌키확정 예외처리
 - 빌키확정 API 호출시 read-timeout이 발생한다면 같은 tid로 빌키확정 API를 다시 호출 해주세요.
-- 이미 발급된 tid로 다시 호출하면 처음 빌키확정 응답과 같은 응답을 받습니다.
+- 이미 발급된 tid로 다시 호출하면 처음 빌키확정 응답과 같은 응답을 받습니다. 단, `signature`와 `ediDate`는 응답마다 새로 생성됩니다.
 - 같은 tid의 빌키확정이 처리 중이면 `U156`이 응답 됩니다. 잠시 뒤 같은 tid로 다시 호출 해주세요.
 
 <br>
