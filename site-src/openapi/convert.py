@@ -477,7 +477,7 @@ def link_list(tables):
 
 
 SHARED_EXAMPLES = [
-    ("README.md", "결제(승인) 응답 예시", ("post", "/v1/payments/{tid}")),
+    ("site-src/quickstart.md", "결제(승인) 응답 예시", ("post", "/v1/payments/{tid}")),
     ("common/api.md", "Access token API 응답 예시", ("post", "/v1/access-token")),
 ]
 EXAMPLE_MARK = re.compile(r"(?<![A-Za-z])(?:예시|예|ex\d*)\)\s*(.+)", re.I)
