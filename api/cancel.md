@@ -62,9 +62,7 @@ Content-type: application/json;charset=utf-8
 | signData       | String |      | 256  | 위변조 검증 Data<br>생성규칙 : hex(sha256(tid + ediDate + SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다. |
 | returnCharSet  | String |      | 10   | 응답파라메터 인코딩 방식<br>가맹점 서버의 encoding 방식 전달<br>예시) utf-8(Default) / euc-kr                             |
 | taxFreeAmt     | Integer    |      | 12   | 취소금액중 면세공급가액<br>취소금액(amount)중에서 면세에 해당하는 금액을 설정합니다. |
-| refundAccount  | String |      | 16   | 환불계좌번호                                              |
-| refundBankCode | String |      | 3    | 환불계좌코드                                              |
-| refundHolder   | String |      | 10   | 환불계좌 예금주명                                         |
+
 
 <br>
 
