@@ -2,59 +2,23 @@
   🚀 NICEPAY for start 개발자 가이드
 </h3>
 
-<!-- https://github.com/denvercoder1/readme-typing-svg -->
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?lines=Hello!+Nicepay+%7Bdevelopers%7D&center=true&width=360&height=50">
+  연동 문서는 아래 사이트에서 봅니다.
 </p>
 
 <p align="center">
-  웹에서 보기: <a href="https://nicepayments.github.io/nicepay-manual/">개발자 가이드</a> | <a href="https://nicepayments.github.io/nicepay-manual/reference/index.html">API 레퍼런스</a>
+  👇 <b>여기를 누르면 문서 사이트로 들어갑니다</b>
 </p>
-                           
-<br>
 
+<p align="center">
+  <a href="https://nicepayments.github.io/nicepay-manual/">
+    <img src="image/site-home.png" alt="NICEPAY for start 개발자 가이드 사이트 홈 화면" width="720">
+  </a>
+</p>
 
-
-
-
-### 공통 
-개발 전 필요한 `공통`적인 가이드 입니다.  
-[개발 준비](common/preparations.md) | [API·JS SDK](common/api.md) | [TEST·샘플코드](common/test.md) | [코드집](common/code.md) | [더 알아보기](./common)
-
-<div align="left"> 
- <a href="https://github.com/nicepayments/nicepay-node">
-  <img src="https://img.shields.io/badge/node.js-339933?style=for-the-badge&logo=node.js&logoColor=white">
- </a>
- <a href="https://github.com/nicepayments/nicepay-python">
-  <img src="https://img.shields.io/badge/python-3776AB?style=for-the-badge&logo=python&logoColor=white"> 
- </a>
- <a href="https://github.com/nicepayments/nicepay-ruby">
-  <img src="https://img.shields.io/badge/ruby-CC342D?style=for-the-badge&logo=ruby&logoColor=white">
- </a> 
- <a href="https://github.com/nicepayments/nicepay-asp">
-  <img src="https://img.shields.io/badge/asp-007396?style=for-the-badge&logo=&logoColor=white">
- </a>
- <a href="https://github.com/nicepayments/nicepay-java">
-  <img src="https://img.shields.io/badge/java-F7DF1E?style=for-the-badge&logo=&logoColor=white">
- </a>  
- <a href="https://github.com/nicepayments/nicepay-php">
-  <img src="https://img.shields.io/badge/php-777BB4?style=for-the-badge&logo=php&logoColor=white">
- </a>
- <a href="https://github.com/nicepayments/nicepay-dotnet">
-  <img src="https://img.shields.io/badge/.net-512BD4?style=for-the-badge&logo=.net&logoColor=white">
- </a>  
-</div>
-👉 개발언어를 클릭하면 소스코드를 확인할수 있습니다.
-  
-### 문서
-`API 명세`와 `코드`가 포함된 기술문서 입니다.  
-[결제·발급](api/payment.md) | [조회](api/status.md) | [거래·정산·대사](api/reconciliation.md) | [취소·환불·망취소](api/cancel.md) | [웹훅](api/hook.md) | [APP](api/app.md) | [더 알아보기](./api)
-
-### 운영
-`운영`에 필요한 정보 입니다.  
-[지원환경](management/user.md) | [오류관리](management/user.md#오류관리) | [개발정보](management/admin.md) | [더 알아보기](./management)
-
-<br><br>
+<p align="center">
+  <a href="https://nicepayments.github.io/nicepay-manual/quickstart.html">빠른 시작</a> | <a href="https://nicepayments.github.io/nicepay-manual/reference/index.html">API 레퍼런스</a>
+</p>
 
 ## ⚡ Quick guide
 
