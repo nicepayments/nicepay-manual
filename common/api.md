@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/common/api.html)
+
 # API·JS SDK	
 
 ## URI 목록	

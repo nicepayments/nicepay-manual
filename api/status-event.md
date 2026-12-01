@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/status-event.html)
+
 ## 카드 이벤트
 
 ## Over-view

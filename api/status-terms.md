@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/status-terms.html)
+
 # 약관 조회
 
 ## Over-view

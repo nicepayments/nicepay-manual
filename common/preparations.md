@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/common/preparations.html)
+
 # 개발준비
 
 ## 회원가입

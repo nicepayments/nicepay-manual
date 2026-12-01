@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/terms/telecommunicationCharging.html)
+
 # 약관 조회
 
 ## 통신과금서비스 이용약관 (Telecommunication Charging)

@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/checkout/checkout-pay-and-approve.html)
+
 # 체크아웃
 
 ## 체크아웃 결제창 & 승인

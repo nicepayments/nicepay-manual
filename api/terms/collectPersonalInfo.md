@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/terms/collectPersonalInfo.html)
+
 # 약관 조회
 
 ## 개인정보 수집 및 이용 약관 (Collect Personal Info)

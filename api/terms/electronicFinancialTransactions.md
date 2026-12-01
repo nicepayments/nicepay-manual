@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/terms/electronicFinancialTransactions.html)
+
 # 약관 조회
 
 ## 전자금융거래 약관 (Electronic Financial Transactions)

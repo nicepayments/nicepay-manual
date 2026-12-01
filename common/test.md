@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/common/test.html)
+
 # TEST·샘플코드
 <div align="left"> 
  <a href="https://github.com/nicepayments/nicepay-node">
