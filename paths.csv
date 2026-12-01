@@ -1,0 +1,11 @@
+snapshot_date,rank,path,title,count,uniques
+2026-12-01,1,/nicepayments/nicepay-manual,Overview,254,126
+2026-12-01,2,/nicepayments/nicepay-manual/blob/main/common/test.md,/blob/main/common/test.md,83,49
+2026-12-01,3,/nicepayments/nicepay-manual/blob/main/api/payment.md,/blob/main/api/payment.md,72,42
+2026-12-01,4,/nicepayments/nicepay-manual/blob/main/common/preparations.md,/blob/main/common/preparations.md,59,35
+2026-12-01,5,/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md,/blob/main/api/payment-subscribe.md,57,29
+2026-12-01,6,/nicepayments/nicepay-manual/blob/main/api/cancel.md,/blob/main/api/cancel.md,53,34
+2026-12-01,7,/nicepayments/nicepay-manual/blob/main/common/api.md,/blob/main/common/api.md,45,33
+2026-12-01,8,/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md,/blob/main/api/payment-window-server.md,45,27
+2026-12-01,9,/nicepayments/nicepay-manual/blob/main/common/code.md,/blob/main/common/code.md,38,30
+2026-12-01,10,/nicepayments/nicepay-manual/blob/main/api/status-transaction.md,/blob/main/api/status-transaction.md,34,32
