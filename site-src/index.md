@@ -114,4 +114,6 @@ API 레퍼런스는 개발자 가이드의 API 명세 표로 만듭니다. 결�
 
 </div>
 
+![사이트 조회수](https://hits.sh/nicepayments.github.io/nicepay-manual.svg?style=flat-square&color=lightgrey&labelColor=gray)
+
 </div>

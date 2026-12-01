@@ -19,3 +19,7 @@
 <p align="center">
   <a href="https://nicepayments.github.io/nicepay-manual/quickstart.html">빠른 시작</a> | <a href="https://nicepayments.github.io/nicepay-manual/reference/index.html">API 레퍼런스</a>
 </p>
+
+<p align="center">
+  <img src="https://hits.sh/github.com/nicepayments/nicepay-manual.svg?style=flat-square&amp;color=lightgrey&amp;labelColor=gray" alt="README 조회수">
+</p>
