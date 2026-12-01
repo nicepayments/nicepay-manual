@@ -112,7 +112,7 @@ nav:
           - EPAY: api/payment-epay.md
       - 체크아웃:
           - 체크아웃 발급: api/checkout/checkout-create.md
-          - 결제창 & 승인: api/checkout/checkout-pay-and-approve.md
+          - 결제창 호출과 결과 수신(returnUrl): api/checkout/checkout-pay-and-approve.md
           - 상태 조회: api/checkout/checkout-status-retrieve.md
           - 거래 조회: api/checkout/checkout-transaction-retrieve.md
           - 거래 취소: api/checkout/checkout-transaction-cancel.md

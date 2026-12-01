@@ -18,7 +18,6 @@ SOURCES = [
     "api/status-interest.md",
     "api/payment-epay.md",
     "api/checkout/checkout-create.md",
-    "api/checkout/checkout-pay-and-approve.md",
     "api/checkout/checkout-status-retrieve.md",
     "api/checkout/checkout-transaction-retrieve.md",
     "api/checkout/checkout-transaction-cancel.md",

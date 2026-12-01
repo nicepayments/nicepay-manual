@@ -10,7 +10,7 @@
 | 설명          | HttpMethod | URI                                                |
 |:------------|:----------:|:---------------------------------------------------|
 | 체크아웃 발급     |    POST    | /v1/checkout                                       |
-| 체크아웃 승인     |    POST    | /v1/checkout/pay/{encodeMerchantToken}/{sessionId} |
+| 결제창 URL(브라우저 이동) |     -      | /v1/checkout/pay/{encodeMerchantToken}/{sessionId} |
 | 체크아웃 만료     |    POST    | /v1/checkout/{sessionId}/expire                    |
 | **체크아웃 조회** |    GET     | **/v1/checkout/{sessionId}**                       |
 | 체크아웃 거래 조회  |    GET     | /v1/payments/checkout/{sessionId}                  |
