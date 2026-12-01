@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/common/code.html)
+
 # 코드집
 
 ## HTTP 상태코드

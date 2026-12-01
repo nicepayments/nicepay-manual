@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/payment-window-client.html)
+
 # 결제창 (Client 승인 모델)
 
 ## 결제창 (Client 승인 모델-JS SDK)

@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/checkout/checkout-status-retrieve.html)
+
 # 체크아웃
 
 ## 체크아웃 상태 조회

@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/management/admin.html)
+
 # 개발정보
 
 ## 활용	

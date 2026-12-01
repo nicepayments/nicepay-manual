@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/status.html)
+
 # 조회
 
 ### 거래 조회

@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/terms/sharingPersonalInformation.html)
+
 # 약관 조회
 
 ## 개인정보 제 3자 제공약관 (Sharing Personal Information)

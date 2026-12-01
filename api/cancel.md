@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/cancel.html)
+
 # 취소·환불·망취소
 
 ## 취소·환불

@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/payment.html)
+
 # 결제·발급	
 
 ### 결제창

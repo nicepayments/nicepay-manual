@@ -1,3 +1,5 @@
+[웹에서 보기](https://nicepayments.github.io/nicepay-manual/api/payment-receipt.html)
+
 # 현금영수증	
 
 ## 현금영수증 발급
