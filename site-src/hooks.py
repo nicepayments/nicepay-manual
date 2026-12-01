@@ -4,7 +4,6 @@ import importlib.util
 import os
 import posixpath
 import re
-import shutil
 import urllib.parse
 
 DUPLICATE_ID = re.compile(r'id="([^"]+)_(\d+)"')
@@ -23,6 +22,7 @@ SITE_HEADINGS = {
 FOOTER_NAV = re.compile(r"^#{1,6}\s+더 알아보기\s*$")
 HR = re.compile(r"^\s*(---+|\*\*\*+)\s*$")
 DOC_INDEX_LINK = re.compile(r"^\s*\[전체 문서 목록\]\((\.\./)*README\.md\)\s*$")
+WEB_LINK_LINE = re.compile(r"\A\[웹에서 보기\]\([^)]*\)[ \t]*\n\n?")
 HTTP_METHOD = re.compile(r"<code>(GET|POST|PUT|PATCH|DELETE)</code>")
 TYPE_BADGE = re.compile(r'<img src="https://img\.shields\.io/badge/-(Object|Array|nullable)-[A-Za-z]+"\s*/?>')
 TABLE = re.compile(r"<table>(.*?)</table>", re.S)
@@ -588,6 +588,13 @@ def on_nav(nav, config, files):
     return nav
 
 
+def _copy_markdown(source, target):
+    with open(source, encoding="utf-8", newline="") as f:
+        text = f.read()
+    with open(target, "w", encoding="utf-8", newline="") as f:
+        f.write(WEB_LINK_LINE.sub("", text, count=1))
+
+
 def on_post_build(config):
     site_dir = config["site_dir"]
     docs_dir = config["docs_dir"]
@@ -596,7 +603,7 @@ def on_post_build(config):
         target = os.path.join(site_dir, src)
         if os.path.exists(source) and not os.path.exists(target):
             os.makedirs(os.path.dirname(target), exist_ok=True)
-            shutil.copyfile(source, target)
+            _copy_markdown(source, target)
 
     base = config["site_url"].rstrip("/") + "/"
     lines = [
