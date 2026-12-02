@@ -101,6 +101,12 @@ pre {
   transform: none;
 }
 
+.md-header__topic .site-title-link,
+.md-header__topic .site-title-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
 .md-search {
   order: 1;
   margin: 0 auto;
