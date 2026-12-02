@@ -650,12 +650,15 @@ def _toc_size(items):
 SITE_TITLE_SUFFIX = " 개발자 가이드"
 
 
-def _split_site_title(output, page, config):
+def _site_home(config):
+    return posixpath.join(urllib.parse.urlsplit(config["site_url"]).path or "/", "index.html")
+
+
+def _split_site_title(output, home, config):
     name = config["site_name"]
     if not name.endswith(SITE_TITLE_SUFFIX):
         return output
     head = name[: -len(SITE_TITLE_SUFFIX)]
-    home = posixpath.relpath("index.html", posixpath.dirname(page.file.dest_uri) or ".")
     marked = (
         f'<a class="site-title-link" href="{home}">'
         f'{head}<span class="site-title-suffix">{SITE_TITLE_SUFFIX}</span></a>'
@@ -668,8 +671,15 @@ def _split_site_title(output, page, config):
     )
 
 
+def on_post_template(output_content, template_name, config):
+    if template_name != "404.html":
+        return output_content
+    return _split_site_title(output_content, _site_home(config), config)
+
+
 def on_post_page(output, page, config):
-    output = _split_site_title(output, page, config)
+    home = posixpath.relpath("index.html", posixpath.dirname(page.file.dest_uri) or ".")
+    output = _split_site_title(output, home, config)
     if _grouped_toc(page):
         output = output.replace(SECONDARY_NAV, 'class="md-nav md-nav--secondary toc-grouped"')
     versions = {}
