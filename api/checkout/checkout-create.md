@@ -5,12 +5,11 @@
 ## 체크아웃 발급
 
 체크아웃 서비스는 1transaction 서비스를 보다 쉽게 사용할 수 있도록 제공하기 위해 만들어진 서비스 입니다.
-체크아웃 서비스는 결제창 호출 및 승인 관련 API들이 존재합니다.
+체크아웃 서비스는 체크아웃 발급, 조회, 만료, 거래 조회, 거래 취소 API를 제공합니다.
 
 | 설명          | HttpMethod | URI                                                |
 |:------------|:----------:|:---------------------------------------------------|
 | **체크아웃 발급** |    POST    | **/v1/checkout**                                   |
-| 체크아웃 승인     |    POST    | /v1/checkout/pay/{encodeMerchantToken}/{sessionId} |
 | 체크아웃 만료     |    POST    | /v1/checkout/{sessionId}/expire                    |
 | 체크아웃 조회     |    GET     | /v1/checkout/{sessionId}                           |
 | 체크아웃 거래 조회  |    GET     | /v1/payments/checkout/{sessionId}                  |
@@ -19,7 +18,7 @@
 
 ### 설명
 체크아웃 발급 API는 가맹점이 JS SDK를 사용하지 않고 결제창을 호출할 수 있는 link를 응답 받는 서비스입니다.
-이후 링크 호출 시(체크아웃 승인) 단계로 결제창을 호출하여 결제를 진행할 수 있습니다.
+이후 응답으로 받은 link(`url`)로 결제창을 호출하여 결제를 진행할 수 있습니다.
 
 #### ⚠️ 중요
 해당 서비스는 1transaction 서비스로 key 발급 시 `client 승인 & basic 인증`으로 발급 받으셔야 합니다.
@@ -157,5 +156,27 @@ curl -X POST 'https://api.nicepay.co.kr/v1/checkout'
 | directReceiptType |  String   |       |  20  | 현금영수증 발급 유형                         | **[발급 유형]** <br/> - unPublished(or null) : 미발행<br> - individual : 개인 소득공제용<br> - company : 사업자 지출증빙용                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |   
 |  directReceiptNo  |  String   |       |  20  | 현금영수증 발행대상 식별정보                     | **[발급 유형에 따른 값]** <br> - directReceiptType 이 individual 또는 company 인 경우 필수 <br/> - '-'없이 숫자만 입력 <br/> * individual: 휴대폰번호 <br/> * company: 사업자번호                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 |     appScheme     |  String   |       | 200  | 모바일 App Scheme 값 (APP 연동인 경우만 사용)   | <br>가맹점 독립 APP을 이용하여 개발시 (Webview 연동)<br>카드사를 포함한 제휴사 인증 완료 후 결과에대한 focus가 <br>가맹점 APP으로 돌아오기 위해 설정하는 가맹점 APP의 scheme 값을 설정<br>예) 가맹점 App 스킴이 nicepaysample인 경우<br> appScheme=nicepaysample://                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
+<br>
+
+### 결과 수신(웹훅)
+
+체크아웃 거래의 결과는 웹훅으로 받을 수 있습니다.
+
+- 웹훅 URL은 체크아웃 발급 요청에 담지 않습니다.
+- 결제수단별로 [웹훅 URL 등록](../webhook/webhook-create.md) API 또는 가맹점 관리자에서 미리 등록합니다.
+- 발송 시점과 응답 방식은 [웹훅](../hook.md#웹훅-발송-시점)과 같습니다.
+
+웹훅 본문은 [결제통보 요청 명세](../hook.md)와 같습니다. 체크아웃 거래의 본문에는 필드 하나가 더 들어갑니다.
+
+| Parameter | Type   | 필수 | Byte | 설명                                         |
+|-----------|--------|----|------|--------------------------------------------|
+| sessionId | String |    | 64   | 체크아웃 Id<br>체크아웃 발급 요청에 담은 Id 값입니다.      |
+
+체크아웃 Id는 아래 웹훅에 들어갑니다.
+
+- 결제 승인 결과(가상계좌는 채번 결과)
+- 가상계좌 입금 결과
+- 체크아웃 거래 취소(`/v1/payments/checkout/{sessionId}/cancel`)로 처리한 취소 결과
 
 <br>
