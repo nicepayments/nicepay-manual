@@ -101,6 +101,7 @@ nav:
       - API·JS SDK: common/api.md
       - TEST·샘플코드: common/test.md
       - 코드집: common/code.md
+      - 자주 묻는 질문: common/faq.md
   - API 문서:
       - 결제·발급:
           - 결제·발급 개요: api/payment.md
