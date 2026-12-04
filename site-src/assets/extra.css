@@ -793,8 +793,8 @@ pre {
   margin-bottom: 0;
 }
 
-/* folded sub-object tables */
-.md-typeset details.spec-fold {
+/* folded sub-object tables and FAQ items */
+.md-typeset details:is(.spec-fold, .faq-item) {
   font-size: inherit;
   color: inherit;
   border: 0;
@@ -806,21 +806,21 @@ pre {
   box-shadow: none;
 }
 
-.md-typeset :not(details.spec-fold) + details.spec-fold,
-.md-typeset details.spec-fold:first-child {
+.md-typeset :not(details:is(.spec-fold, .faq-item)) + details:is(.spec-fold, .faq-item),
+.md-typeset details:is(.spec-fold, .faq-item):first-child {
   margin-top: 1.2em;
 }
 
-.md-typeset details.spec-fold:not(:has(+ details.spec-fold)) {
+.md-typeset details:is(.spec-fold, .faq-item):not(:has(+ details:is(.spec-fold, .faq-item))) {
   border-bottom: 1px solid var(--nd-border);
   margin-bottom: 1.2em;
 }
 
-.md-typeset details.spec-fold:focus-within {
+.md-typeset details:is(.spec-fold, .faq-item):focus-within {
   box-shadow: none;
 }
 
-.md-typeset details.spec-fold > summary {
+.md-typeset details:is(.spec-fold, .faq-item) > summary {
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -835,7 +835,7 @@ pre {
   list-style: none;
 }
 
-.md-typeset details.spec-fold > summary::after {
+.md-typeset details:is(.spec-fold, .faq-item) > summary::after {
   position: static;
   order: -1;
   flex: none;
@@ -845,20 +845,20 @@ pre {
   transform: rotate(0deg);
 }
 
-.md-typeset details.spec-fold[open] > summary::after {
+.md-typeset details:is(.spec-fold, .faq-item)[open] > summary::after {
   transform: rotate(90deg);
 }
 
-.md-typeset details.spec-fold > summary:hover::after {
+.md-typeset details:is(.spec-fold, .faq-item) > summary:hover::after {
   color: var(--nd-text);
 }
 
-.md-typeset details.spec-fold > summary.focus-visible {
+.md-typeset details:is(.spec-fold, .faq-item) > summary.focus-visible {
   outline: 2px solid var(--nd-accent);
   outline-offset: 2px;
 }
 
-.md-typeset details.spec-fold > summary > :is(h2, h3, h4, h5, h6) {
+.md-typeset details:is(.spec-fold, .faq-item) > summary > :is(h2, h3, h4, h5, h6) {
   margin: 0;
   font-size: 0.8rem;
   font-weight: 600;
@@ -867,16 +867,49 @@ pre {
   color: var(--nd-text);
 }
 
-.md-typeset details.spec-fold .md-typeset__scrollwrap {
+.md-typeset details:is(.spec-fold, .faq-item) .md-typeset__scrollwrap {
   margin: 0 0 0.9em;
 }
 
-.md-typeset details.spec-fold .md-typeset__table {
+.md-typeset details:is(.spec-fold, .faq-item) .md-typeset__table {
   padding: 0;
 }
 
-.md-typeset details.spec-fold > :not(summary):first-of-type {
+.md-typeset details:is(.spec-fold, .faq-item) > :not(summary):first-of-type {
   margin-top: 0.2em;
+}
+
+.md-typeset details.faq-item > summary > h3::before {
+  content: "Q.";
+  margin-right: 0.45em;
+  font-weight: 700;
+  color: var(--nd-accent);
+}
+
+.md-typeset .faq-answer {
+  display: flex;
+  gap: 0.45em;
+  padding: 0.1em 0 0.9em 1.2rem;
+}
+
+.md-typeset .faq-answer::before {
+  content: "A.";
+  flex: none;
+  font-weight: 700;
+  color: var(--nd-muted);
+}
+
+.md-typeset .faq-answer__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.md-typeset .faq-answer__body > :first-child {
+  margin-top: 0;
+}
+
+.md-typeset .faq-answer__body > :last-child {
+  margin-bottom: 0;
 }
 
 .md-typeset blockquote {

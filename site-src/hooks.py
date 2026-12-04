@@ -468,6 +468,8 @@ HTML_HEADING = re.compile(r'<h([1-6]) id="([^"]+)">(.*?)</h\1>', re.S)
 HEADERLINK = re.compile(r'<a class="headerlink"[^>]*>.*?</a>', re.S)
 OBJECT_LABEL = re.compile(r'<span class="type-label">(Object|Array)</span>')
 SPACER = re.compile(r"(\s*<p>\s*<br\s*/?>\s*</p>\s*)+$")
+FAQ_PAGES = {"common/faq.md"}
+FAQ_LEVEL = 3
 
 
 def _fold_candidates(heads):
@@ -517,6 +519,24 @@ def _fold_sections(html):
     return "".join(out), hidden
 
 
+def _fold_faq(html):
+    heads = [(m.start(), m.end(), int(m.group(1)), m.group(2), m.group(3)) for m in HTML_HEADING.finditer(html)]
+    out, pos = [], 0
+    for n, (start, end, level, hid, inner) in enumerate(heads):
+        if level != FAQ_LEVEL:
+            continue
+        stop = next((h[0] for h in heads[n + 1:] if h[2] <= level), len(html))
+        body = SPACER.sub("", html[end:stop])
+        out.append(SPACER.sub("", html[pos:start]))
+        out.append(
+            f'<details class="faq-item"><summary><h{level} id="{hid}">{inner}</h{level}></summary>'
+            f'<div class="faq-answer"><div class="faq-answer__body">{body}</div></div></details>'
+        )
+        pos = stop
+    out.append(html[pos:])
+    return "".join(out)
+
+
 def _drop_toc(items, ids):
     items[:] = [item for item in items if item.id not in ids]
     for item in items:
@@ -532,6 +552,8 @@ def on_page_content(html, page, config, files):
     if page.file.src_uri in _NAV_PAGES:
         html, folded = _fold_sections(html)
         _drop_toc(page.toc.items, folded)
+    if page.file.src_uri in FAQ_PAGES:
+        html = _fold_faq(html)
     html = HTTP_METHOD.sub(
         lambda m: f'<code class="http-method http-{m.group(1).lower()}">{m.group(1)}</code>', html
     )

@@ -12,6 +12,8 @@ document.addEventListener("click", async (event) => {
   setTimeout(() => { button.textContent = label; }, 1500);
 });
 
+const FOLD = "details.spec-fold, details.faq-item";
+
 const openFoldForHash = () => {
   let id;
   try {
@@ -21,12 +23,12 @@ const openFoldForHash = () => {
   }
   const target = id && document.getElementById(id);
   if (!target) return;
-  let fold = target.closest("details.spec-fold");
+  let fold = target.closest(FOLD);
   if (!fold) return;
   const inSummary = target.closest("summary") === fold.querySelector(":scope > summary");
   while (fold) {
     fold.open = true;
-    fold = fold.parentElement.closest("details.spec-fold");
+    fold = fold.parentElement.closest(FOLD);
   }
   if (!inSummary) target.scrollIntoView();
 };
