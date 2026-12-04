@@ -46,7 +46,7 @@ API KEY는 결제창과 API를 호출할 때 사용 됩니다.
 | 결제창 연동 SDK (샌드박스)  | sandbox-pay.nicepay.co.kr | 121.133.126.84/27                  | OUTBOUND |
 | RESTful API (운영계)  | api.nicepay.co.kr         | 121.133.126.83/27                  | OUTBOUND |
 | RESTful API (샌드박스) | sandbox-api.nicepay.co.kr | 121.133.126.84/27                  | OUTBOUND |
-| 웹훅                 | -                         | 121.133.126.86 <br> 121.133.126.87 | INBOUND  |
+| 웹훅                 | -                         | 121.133.126.86 <br> 121.133.126.87 <br> 210.108.219.200 <br> 210.108.219.206 <br> 211.44.32.86 (재해복구 센터 발송 시) | INBOUND  |
 
 <br>
 
