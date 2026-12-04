@@ -11,6 +11,7 @@ API 개발을 위한 각 인터페이스의 개발 명세가 필요하다면 �
 - [API·JS SDK](api.md) 👉 [URI 목록](api.md#uri-목록) | [JS SDK목록](api.md#js-sdk-목록) | [API KEY](api.md#api-key) | [API·JS SDK인증](api.md#apijs-sdk인증) | [Basic auth](api.md#basic-auth) | [Bearer token](api.md#bearer-token)
 - [TEST·샘플코드](test.md) 👉 [샌드박스 TEST](test.md#샌드박스test) | [샌드박스 활용](test.md#샌드박스-활용) | [웹로그 디버깅](test.md#웹로그-디버깅) | [샘플코드](test.md#샘플코드)
 - [코드집](code.md) 👉 [HTTP-상태코드](code.md#http-상태코드) | [카드코드](code.md#카드코드) | [은행코드](code.md#은행코드) | [API 응답코드](code.md#api-응답코드)
+- [자주 묻는 질문](faq.md) 👉 [샌드박스](faq.md#샌드박스) | [웹훅 등록](faq.md#웹훅-등록) | [웹훅 수신](faq.md#웹훅-수신)
   
 ### 📚 문서
 `API 명세`와 `코드`가 포함된 기술문서 입니다.  
