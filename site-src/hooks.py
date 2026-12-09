@@ -650,7 +650,7 @@ def on_post_build(config):
         f.write("\n".join(lines).strip() + "\n")
 
 
-ASSET_REF = re.compile(r'((?:href|src)="(?:\.\./)*assets/extra\.(?:css|js))"')
+ASSET_REF = re.compile(r'((?:href|src)="(?:(?:\.\./)*|(?:/[^"/]+)*/)assets/extra\.(?:css|js))"')
 
 
 SECONDARY_NAV = 'class="md-nav md-nav--secondary"'
@@ -693,10 +693,20 @@ def _split_site_title(output, home, config):
     )
 
 
+def _versioned_assets(output, config):
+    versions = {}
+    for ext in ("css", "js"):
+        path = os.path.join(config["docs_dir"], "assets", f"extra.{ext}")
+        with open(path, "rb") as f:
+            versions[ext] = hashlib.sha256(f.read()).hexdigest()[:10]
+    return ASSET_REF.sub(lambda m: f'{m.group(1)}?v={versions[m.group(1).rsplit(".", 1)[1]]}"', output)
+
+
 def on_post_template(output_content, template_name, config):
     if template_name != "404.html":
         return output_content
-    return _split_site_title(output_content, _site_home(config), config)
+    output_content = _split_site_title(output_content, _site_home(config), config)
+    return _versioned_assets(output_content, config)
 
 
 def on_post_page(output, page, config):
@@ -704,9 +714,4 @@ def on_post_page(output, page, config):
     output = _split_site_title(output, home, config)
     if _grouped_toc(page):
         output = output.replace(SECONDARY_NAV, 'class="md-nav md-nav--secondary toc-grouped"')
-    versions = {}
-    for ext in ("css", "js"):
-        path = os.path.join(config["docs_dir"], "assets", f"extra.{ext}")
-        with open(path, "rb") as f:
-            versions[ext] = hashlib.sha256(f.read()).hexdigest()[:10]
-    return ASSET_REF.sub(lambda m: f'{m.group(1)}?v={versions[m.group(1).rsplit(".", 1)[1]]}"', output)
+    return _versioned_assets(output, config)
