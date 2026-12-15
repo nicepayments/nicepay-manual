@@ -129,3 +129,13 @@ snapshot_date,rank,path,title,count,uniques
 2026-12-14,8,/nicepayments/nicepay-manual/blob/main/common/api.md,/blob/main/common/api.md,33,25
 2026-12-14,9,/nicepayments/nicepay-manual/blob/main/common/code.md,/blob/main/common/code.md,29,21
 2026-12-14,10,/nicepayments/nicepay-manual/tree/main,/tree/main,26,11
+2026-12-15,1,/nicepayments/nicepay-manual,Overview,198,119
+2026-12-15,2,/nicepayments/nicepay-manual/blob/main/common/test.md,/blob/main/common/test.md,80,52
+2026-12-15,3,/nicepayments/nicepay-manual/blob/main/api/cancel.md,/blob/main/api/cancel.md,55,33
+2026-12-15,4,/nicepayments/nicepay-manual/blob/main/common/preparations.md,/blob/main/common/preparations.md,54,41
+2026-12-15,5,/nicepayments/nicepay-manual/blob/main/api/payment.md,/blob/main/api/payment.md,47,40
+2026-12-15,6,/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md,/blob/main/api/payment-window-server.md,41,32
+2026-12-15,7,/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md,/blob/main/api/payment-subscribe.md,38,22
+2026-12-15,8,/nicepayments/nicepay-manual/blob/main/common/api.md,/blob/main/common/api.md,33,25
+2026-12-15,9,/nicepayments/nicepay-manual/blob/main/common/code.md,/blob/main/common/code.md,29,21
+2026-12-15,10,/nicepayments/nicepay-manual/tree/main,/tree/main,26,11
