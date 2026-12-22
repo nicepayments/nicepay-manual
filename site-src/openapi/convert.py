@@ -447,6 +447,17 @@ def section_example(rel, heading):
     return None
 
 
+def section_line(rel, heading, keyword):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    hs = headings(lines)
+    start = next((i for i, _, t in hs if t.endswith(heading)), None)
+    if start is None:
+        return ""
+    stop = next_heading(hs, start, lambda lv, t: True, len(lines)) or len(lines)
+    return next((line.strip() for line in lines[start + 1:stop] if keyword in line), "")
+
+
 def flatten(obj, prefix=""):
     out = {}
     for key, value in obj.items():
@@ -734,6 +745,7 @@ def build(out_path):
         "security": [{"basicAuth": []}, {"bearerAuth": []}],
         "paths": {},
     }
+    checkout_notice = section_line("api/checkout/checkout-create.md", "중요", "파일럿")
     report = []
     entries = []
     for rel in SOURCES:
@@ -775,6 +787,9 @@ def build(out_path):
             result_code["description"] = (result_code["description"] + "\n\n" if result_code.get("description") else "") + note
         guide = os.path.splitext(rel)[0] + ".html"
         desc = ep["description"]
+        checkout = rel.startswith("api/checkout/")
+        if checkout and checkout_notice:
+            desc = (desc + "\n\n" if desc else "") + checkout_notice
         desc = (desc + "\n\n" if desc else "") + f"[가이드 문서에서 보기](../{guide})"
         op = {
             "tags": [tag_for(method, path)],
@@ -829,7 +844,7 @@ def build(out_path):
             del op["responses"]["200"]["content"]
         if ep["sample"]:
             op["x-codeSamples"] = [{"lang": "Shell", "label": "cURL (문서 예제)", "source": ep["sample"].strip()}]
-        if rel.startswith("api/checkout/"):
+        if checkout or (method, path) == ("post", "/v1/subscribe/{tid}/issue"):
             op["servers"] = [s for s in spec["servers"] if s["description"] == "운영"]
         if path == "/v1/access-token":
             op["security"] = [{"basicAuth": []}]
