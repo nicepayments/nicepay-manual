@@ -23,7 +23,8 @@ sessionId로 결제가 발생한 거래 건에 대해서, tid, orderId로 거래
 
 #### ⚠️ 중요
 
-해당 서비스는 1transaction 서비스로 key 발급 시 `client 승인 & basic 인증`으로 발급 받으셔야 합니다.
+해당 서비스는 1transaction 서비스로 key 발급 시 `client 승인 & basic 인증`으로 발급 받으셔야 합니다.  
+샌드박스의 체크아웃은 아직 프리뷰(preview) 단계로, 오픈 예정 기능입니다.
 
 ### 요청 명세
 

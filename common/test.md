@@ -68,6 +68,7 @@
 샌드박스에서 제공되는 기능은 제한적입니다.  
 ○인 기능은 샌드박스에서 개발과 TEST를 마치고, ×인 기능은 운영 환경으로 전환한 뒤 실제 거래로 확인해주세요.  
 △인 기능은 안내를 확인해주세요.  
+`예정`은 샌드박스에서 아직 프리뷰(preview) 단계인 오픈 예정 기능입니다.  
 궁금한 점은 [자주 묻는 질문](faq.md#샌드박스)을 확인해주세요.
 
 | 구분 | 기능 | 샌드박스 | 안내 |
@@ -76,6 +77,7 @@
 | 웹훅 | 실제 승인, 취소 웹훅 | × | 운영 환경에서 발송됩니다. |
 | 취소 | 부분취소 | × | 샌드박스는 부분취소를 제공하지 않습니다(U128). |
 | API | API 호출 | △ | API마다 지원 여부와 제약사항이 다릅니다. [샌드박스를 통한 TEST](#샌드박스를-통한-test)의 API 표를 확인해주세요. |
+| 체크아웃 | 체크아웃 발급, 조회, 만료, 거래 조회, 거래 취소 | 예정 | 샌드박스의 체크아웃은 아직 프리뷰(preview) 단계로, 오픈 예정 기능입니다. |
 
 <br>
 
@@ -122,6 +124,11 @@ Content-type: application/json;charset=utf-8
 | [카드 이벤트 조회](../api/status-event.md#카드-이벤트)                  |     ×     | `GET`  | /v1/card/event               |         |
 | [카드 무이자정보 조회](../api/status-interest.md#카드-무이자-조회)          |     ×     | `GET`  | /v1/card/interest-free       |         |
 | [승인금액검증](../api/payment-window-client.md#승인-금액-검증)          |     ○     | `POST` | /v1/check-amount/{tid}       |         |
+| [체크아웃 발급](../api/checkout/checkout-create.md#체크아웃-발급)     |     ×     | `POST` | /v1/checkout                 | 오픈 예정(프리뷰) |
+| [체크아웃 상태 조회](../api/checkout/checkout-status-retrieve.md#체크아웃-상태-조회) |     ×     | `GET`  | /v1/checkout/{sessionId}     | 오픈 예정(프리뷰) |
+| [체크아웃 만료](../api/checkout/checkout-expire.md#체크아웃-만료)     |     ×     | `POST` | /v1/checkout/{sessionId}/expire | 오픈 예정(프리뷰) |
+| [체크아웃 거래 조회](../api/checkout/checkout-transaction-retrieve.md#체크아웃-거래-조회) |     ×     | `GET`  | /v1/payments/checkout/{sessionId} | 오픈 예정(프리뷰) |
+| [체크아웃 거래 취소](../api/checkout/checkout-transaction-cancel.md#체크아웃-거래-취소) |     ×     | `POST` | /v1/payments/checkout/{sessionId}/cancel | 오픈 예정(프리뷰) |
 
 
 <br>
