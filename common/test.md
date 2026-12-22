@@ -76,6 +76,7 @@
 | 웹훅 | TEST 전문 수신(웹훅 URL 등록, 수정, TEST 호출) | ○ | TEST 호출 방법은 [TEST 호출](../management/admin.md#test호출)을 확인해주세요. |
 | 웹훅 | 실제 승인, 취소 웹훅 | × | 운영 환경에서 발송됩니다. |
 | 취소 | 부분취소 | × | 샌드박스는 부분취소를 제공하지 않습니다(U128). |
+| 빌링 | 빌링 결제창 | × | 빌링 결제창은 샌드박스에서 제공하지 않습니다. |
 | API | API 호출 | △ | API마다 지원 여부와 제약사항이 다릅니다. [샌드박스를 통한 TEST](#샌드박스를-통한-test)의 API 표를 확인해주세요. |
 | 체크아웃 | 체크아웃 발급, 조회, 만료, 거래 조회, 거래 취소 | 예정 | 샌드박스의 체크아웃은 아직 프리뷰(preview) 단계로, 오픈 예정 기능입니다. |
 
@@ -114,6 +115,7 @@ Content-type: application/json;charset=utf-8
 | [취소 요청](../api/cancel.md#취소환불망취소)                           |     △     | `POST` | /v1/payments/{tid}/cancel    | 부분취소 불가 |
 | [거래조회-tid](../api/status-transaction.md#거래조회tid-활용)         |     ○     | `GET`  | /v1/payments/{tid}           |         |
 | [거래조회-orderId](../api/status-transaction.md#거래조회orderid-활용) |     ○     | `GET`  | /v1/payments/find/{orderId}  |         |
+| [빌키확정](../api/payment-subscribe.md#빌키확정)                    |     ×     | `POST` | /v1/subscribe/{tid}/issue    |         |
 | [빌키승인](../api/payment-subscribe.md#빌키승인)                    |     ○     | `POST` | /v1/subscribe/{bid}/payments | 임의 값 응답 | 
 | [빌키삭제](../api/payment-subscribe.md#빌키삭제)                    |     ○     | `POST` | /v1/subscribe/{bid}/expire   |         |
 | [약관조회](../api/status-terms.md#약관-조회)                        |     ×     | `GET`  | /v1/terms                    |         |
