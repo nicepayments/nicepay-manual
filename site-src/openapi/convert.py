@@ -829,6 +829,8 @@ def build(out_path):
             del op["responses"]["200"]["content"]
         if ep["sample"]:
             op["x-codeSamples"] = [{"lang": "Shell", "label": "cURL (문서 예제)", "source": ep["sample"].strip()}]
+        if rel.startswith("api/checkout/"):
+            op["servers"] = [s for s in spec["servers"] if s["description"] == "운영"]
         if path == "/v1/access-token":
             op["security"] = [{"basicAuth": []}]
         spec["paths"].setdefault(path, {})[method] = op
