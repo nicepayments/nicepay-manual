@@ -209,3 +209,13 @@ snapshot_date,rank,path,title,count,uniques
 2026-12-22,8,/nicepayments/nicepay-manual/blob/main/common/api.md,/blob/main/common/api.md,36,29
 2026-12-22,9,/nicepayments/nicepay-manual/blob/main/common/code.md,/blob/main/common/code.md,28,21
 2026-12-22,10,/nicepayments/nicepay-manual/blob/main/README.md,/blob/main/README.md,27,21
+2026-12-23,1,/nicepayments/nicepay-manual,Overview,245,158
+2026-12-23,2,/nicepayments/nicepay-manual/blob/main/common/test.md,/blob/main/common/test.md,99,65
+2026-12-23,3,/nicepayments/nicepay-manual/blob/main/common/preparations.md,/blob/main/common/preparations.md,58,41
+2026-12-23,4,/nicepayments/nicepay-manual/blob/main/api/payment.md,/blob/main/api/payment.md,53,47
+2026-12-23,5,/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md,/blob/main/api/payment-subscribe.md,53,29
+2026-12-23,6,/nicepayments/nicepay-manual/blob/main/api/cancel.md,/blob/main/api/cancel.md,49,33
+2026-12-23,7,/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md,/blob/main/api/payment-window-server.md,42,35
+2026-12-23,8,/nicepayments/nicepay-manual/blob/main/common/api.md,/blob/main/common/api.md,33,28
+2026-12-23,9,/nicepayments/nicepay-manual/blob/main/common/code.md,/blob/main/common/code.md,31,23
+2026-12-23,10,/nicepayments/nicepay-manual/blob/main/api/payment-receipt.md,/blob/main/api/payment-receipt.md,25,17
