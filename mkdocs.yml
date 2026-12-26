@@ -16,6 +16,7 @@ theme:
   name: material
   language: ko
   font: false
+  favicon: assets/favicon.png
   icon:
     repo: fontawesome/brands/github
   palette:
