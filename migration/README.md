@@ -1163,7 +1163,7 @@ Content-type: application/json
 빌링 서비스는 정기결제(한번의 결제수단 등록으로 반복적인 결제)를 구현할 수 있는 서비스 입니다.  
 빌링 서비스는 [빌링 결제창 호출](#빌링-결제창-호출), [빌키확정](#빌키확정), [빌키승인](#빌키-승인), [빌키삭제](#빌키-삭제) 순서로 연동 합니다.  
 
-- 가맹점은 결제창을 `isBill: "Y"`, `amount: 0`으로 호출 합니다.
+- 가맹점은 결제창을 `isBill: true`, `amount: 0`으로 호출 합니다.
 - 결제자가 결제수단을 인증하면 나이스페이는 인증 결과를 `returnUrl`로 POST 합니다. 이 단계에서는 bid(빌키)가 발급되지 않습니다.
 - 가맹점 서버는 응답된 tid로 [빌키확정](#빌키확정) API를 호출하고, 응답된 bid(빌키)를 저장 합니다.
 - 결제자의 카드정보는 결제창에서만 입력되며, 가맹점은 카드정보를 받거나 저장하지 않습니다.
@@ -1198,7 +1198,7 @@ function billing() {
   AUTHNICE.requestPay({
     clientId: 'R2_xxxxxxxxxxxxxxxx',
     method: 'card',
-    isBill: 'Y',
+    isBill: true,
     amount: 0,
     orderId: 'your-unique-orderid',
     goodsName: '정기구독',
@@ -1219,7 +1219,7 @@ function billing() {
 
 | Parameter  | Type    | 필수 | Byte | 설명 |
 |:----------:|:-------:|:----:|:----:|:-----|
-| isBill     | String  | O    | 1    | 빌링 결제창 호출 여부<br>Y : 빌링 결제창<br>- 일반결제에서는 보내지 않습니다. |
+| isBill     | Boolean | O    | -    | 빌링 결제창 호출 여부<br>true : 빌링 결제창(기존 Y도 받습니다)<br>- 일반결제에서는 보내지 않습니다. |
 | amount     | Integer | O    | 12   | 결제금액<br>빌링 결제창은 `0`만 허용 합니다. |
 | method     | String  | O    | 20   | 결제수단<br>[지원 결제수단](#지원-결제수단)만 허용 합니다. |
 | orderId    | String  | O    | 64   | 가맹점에서 관리하는 Unique한 주문번호<br>요청마다 새 orderId를 보냅니다.<br>- 이미 쓴 orderId는 다시 쓰지 않습니다. |
@@ -1341,7 +1341,7 @@ Authorization: Basic <credentials> or Bearer <token>
 | U119 | 지원하지 않는 지불수단입니다. | 빌링 결제창 호출부터 다시 진행 합니다. |
 | U120 | TID가 유효하지 않습니다. | returnUrl로 응답된 tid를 그대로 전달 합니다. |
 | U121 | 인증 요청내역이 존재하지 않습니다. | 인증한 clientId로 호출 합니다. (HTTP 404) |
-| U155 | 2TR 빌링 인증 결과가 아닙니다. | 빌링 결제창(`isBill: "Y"`)의 tid만 전달 합니다. |
+| U155 | 2TR 빌링 인증 결과가 아닙니다. | 빌링 결제창(`isBill: true`)의 tid만 전달 합니다. |
 | U156 | 빌키 발급을 처리하고 있습니다. 잠시 뒤 다시 요청해 주세요. | 잠시 뒤 같은 tid로 다시 호출 합니다. |
 | U157 | 인증 뒤 빌키 발급 유효시간이 지났습니다. | 빌링 결제창 호출부터 다시 진행 합니다. |
 | U159 | 빌키 발급 결과를 저장하지 못해 발급에 실패했습니다. | 빌링 결제창 호출부터 다시 진행 합니다. |

@@ -191,7 +191,7 @@ SEQUENCES = {
         "footnote": "이후 빌키(bid)로 빌키승인, 빌키삭제 API를 호출합니다",
         "items": [
             ("step", "STEP 1", "빌링 결제창 호출"),
-            ("msg", msg(C, N, "JS SDK로 빌링 결제창 호출", num=1, small="isBill: Y, amount: 0", small_mono=True)),
+            ("msg", msg(C, N, "JS SDK로 빌링 결제창 호출", num=1, small="isBill: true, amount: 0", small_mono=True)),
             bracket(N, "결제수단", "인증"),
             ("msg", msg(N, C, "returnUrl 로 인증 결과 전달", num=2)),
             bracket(C, side="left", dashed=True),
