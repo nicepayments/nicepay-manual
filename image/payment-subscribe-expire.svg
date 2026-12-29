@@ -12,9 +12,9 @@
 <text x="630.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Nicepay</text>
 <rect x="60" y="93" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
 <text x="86.0" y="107.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 1</text>
-<text x="124.0" y="108.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">빌키확정, 빌키승인</text>
+<text x="124.0" y="108.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">빌키 발급, 빌키승인</text>
 <rect x="60" y="134" width="640" height="34" rx="8" fill="#f6f8fa" stroke="#e3e8ee" stroke-dasharray="4 4"/>
-<text x="380.0" y="155.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="400" fill="#414552" text-anchor="middle">빌키확정으로 저장한 빌키(bid)로 결제일마다 POST /v1/subscribe/{bid}/payments 호출</text>
+<text x="380.0" y="155.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="400" fill="#414552" text-anchor="middle">발급받아 저장한 빌키(bid)로 결제일마다 POST /v1/subscribe/{bid}/payments 호출</text>
 <rect x="60" y="183" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
 <text x="86.0" y="197.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 2</text>
 <text x="124.0" y="198.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">빌키삭제</text>

@@ -948,6 +948,8 @@ Content-type: application/json
 |    method     | String  |  O  | 20	  | 결제수단 <br> card : 신용카드 <br> bank : 계좌이체 <br> directCard : 결제창 없이 카드사 바로 노출  <br> vbank : 가상계좌  <br> cellphone : 휴대폰 <br>naverpayCard : 네이버페이-신용카드 전액결제(포인트 이용불가) <br> kakaopay : 카카오페이(카드전액 또는 포인트전액) <br>kakaopayCard : 카카오페이-신용카드 전액결제 <br>kakaopayMoney : 카카오페이-머니 전액결제 <br>samsungpayCard : 삼성페이 카드전액 결제 <br>payco : 페이코 <br>ssgpay : SSGPAY <br>cardAndEasyPay : 신용카드와 간편결제 노출 <br>*cardAndEasyPay인 경우, 아래 파라미터와 함께 사용불가* <br> - cardCode, cardQuota, shopInterest, quotaInterest | 
 |    orderId    | String  |  O  | 64	  | 상점 거래 고유번호<br> 결제된 orderId로 재호출 불가                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 
 |    amount     | Int  	  |  O  | 12	  | 결제금액 (숫자만)		                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 
+|    isBill     | Boolean    |           | -	 | 빌링 결제창 호출 여부<br>true : 빌링 결제창(기존 Y도 받습니다)<br>👉 [Client 승인 모델 빌링 결제창](#client-승인-모델-빌링-결제창) |
+|    isPay      | Boolean    |           | -	 | true : 빌키 발급과 첫 결제<br>`isBill: true`와 함께 사용 합니다.<br>👉 [Client 승인 모델 빌링 결제창](#client-승인-모델-빌링-결제창) |
 |   goodsName   | String  |  O  | 40	  | 상품명<br> - doubleQuota(")와 pipLine(&brvbar;) 2가지 특수문자는 '-'로 대체 됩니다.                                                                                                                                                                                                                                                                                                                                                                                                                    | 
 |   returnUrl   | String  |  O  | 500	 | 인증 처리 후 redirect 되는 url 		                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 
 | mallReserved  | String  |     | 500	 | 상점 정보 전상점 정보 전달용 예비필드<br>returnUrl로 redirect되는 시점에 반환 됩니다.<br>JSON string format으로 이용하시기를 권고 드립니다.<br>단, 큰따옴표(")는 이용불가                                                                                                                                                                                                                                                                                                                                                                | 
@@ -1149,31 +1151,38 @@ Content-type: application/json
 ## 빌링
 
 - [빌링 결제창 호출](#빌링-결제창-호출)
+- [Server 승인 모델 빌링 결제창](#server-승인-모델-빌링-결제창)
 - [빌키확정](#빌키확정)
+- [Client 승인 모델 빌링 결제창](#client-승인-모델-빌링-결제창)
 - [빌키승인](#빌키-승인)
 - [빌키삭제](#빌키-삭제)
 
 <br>
 
 ## 빌링 결제창 호출
-### 빌링 Over-view
-<img src="../image/payment-subscribe-window.svg" width="800px">  
-
 ### 빌링 결제창 설명
 빌링 서비스는 정기결제(한번의 결제수단 등록으로 반복적인 결제)를 구현할 수 있는 서비스 입니다.  
-빌링 서비스는 [빌링 결제창 호출](#빌링-결제창-호출), [빌키확정](#빌키확정), [빌키승인](#빌키-승인), [빌키삭제](#빌키-삭제) 순서로 연동 합니다.  
+빌링 서비스는 빌키 발급, [빌키승인](#빌키-승인), [빌키삭제](#빌키-삭제) 순서로 연동 합니다. 빌키를 발급하는 방법은 승인 모델에 따라 다릅니다.
 
-- 가맹점은 결제창을 `isBill: true`, `amount: 0`으로 호출 합니다.
-- 결제자가 결제수단을 인증하면 나이스페이는 인증 결과를 `returnUrl`로 POST 합니다. 이 단계에서는 bid(빌키)가 발급되지 않습니다.
-- 가맹점 서버는 응답된 tid로 [빌키확정](#빌키확정) API를 호출하고, 응답된 bid(빌키)를 저장 합니다.
+- [Server 승인 모델](#server-승인-모델-빌링-결제창) : 빌링 결제창 호출 뒤 가맹점 서버가 [빌키확정](#빌키확정) API를 호출 합니다.
+- [Client 승인 모델](#client-승인-모델-빌링-결제창) : 인증이 끝나면 나이스페이가 빌키를 발급 합니다. 첫 결제까지 함께 할 수 있습니다.
 - 결제자의 카드정보는 결제창에서만 입력되며, 가맹점은 카드정보를 받거나 저장하지 않습니다.
 
 <br>
 
+### 승인 모델별 차이
+
+| 구분 | Server 승인 모델 (`R2_`) | Client 승인 모델 (`R1_`) |
+|:----:|:-----|:-----|
+| 결제창 호출 | `isBill: true`, `amount: 0` | 빌키 발급만 : `isBill: true`, `amount: 0`<br>빌키 발급과 첫 결제 : `isBill: true`, `isPay: true`, `amount` 0원 초과 |
+| 빌키 발급 | 가맹점 서버가 빌키확정 API 호출 | 인증이 끝나면 나이스페이가 발급 |
+| `returnUrl` 응답 | 인증 결과. bid 없음 | 최종 결과. 성공이면 bid 포함 |
+
+<br>
+
 > #### ⚠️ 중요
-> Server 승인 모델로 발급된 [클라이언트 키](../common/api.md#클라이언트-키)에서만 사용이 가능 합니다.  
-> 빌링 결제창 인증이 성공해도 bid(빌키)는 발급되지 않습니다. 인증 후 **10분 안에** [빌키확정](#빌키확정) API를 호출해야 합니다.  
-> 인증 결과의 tid로 [승인](../api/payment-window-server.md#승인) API(`/v1/payments/{tid}`)를 호출하면 `U158`로 거절 됩니다.
+> 빌링 결제창은 Server 승인 모델과 Client 승인 모델의 [클라이언트 키](../common/api.md#클라이언트-키)에서 모두 사용할 수 있습니다. 클라이언트 키의 승인 모델에 맞는 절을 따라 주세요.  
+> 빌링 결제창을 샌드박스에서 제공하지 않으므로, 빌키확정과 빌키확정 결과 조회도 샌드박스에서 사용할 수 없습니다.
 
 <br>
 
@@ -1186,6 +1195,25 @@ Content-type: application/json
 | naverpayCard  | 네이버페이-신용카드      | 필수         | 필수              |
 | naverpayPoint | 네이버페이-포인트       | 필수         | 필수              |
 | tosspay       | 토스페이            | 필수         | 필수 아님           |
+
+<br>
+
+## Server 승인 모델 빌링 결제창
+### 빌링 Over-view
+<img src="../image/payment-subscribe-window.svg" width="800px">  
+
+### Server 승인 모델 연동 순서
+Server 승인 모델은 [빌링 결제창 호출](#server-승인-모델-빌링-결제창), [빌키확정](#빌키확정), [빌키승인](#빌키-승인), [빌키삭제](#빌키-삭제) 순서로 연동 합니다.
+
+- 가맹점은 결제창을 `isBill: true`, `amount: 0`으로 호출 합니다.
+- 결제자가 결제수단을 인증하면 나이스페이는 인증 결과를 `returnUrl`로 POST 합니다. 이 단계에서는 bid(빌키)가 발급되지 않습니다.
+- 가맹점 서버는 응답된 tid로 [빌키확정](#빌키확정) API를 호출하고, 응답된 bid(빌키)를 저장 합니다.
+
+<br>
+
+> #### ⚠️ 중요
+> 빌링 결제창 인증이 성공해도 bid(빌키)는 발급되지 않습니다. 인증 후 **10분 안에** [빌키확정](#빌키확정) API를 호출해야 합니다.  
+> 인증 결과의 tid로 [승인](../api/payment-window-server.md#승인) API(`/v1/payments/{tid}`)를 호출하면 `U158`로 거절 됩니다.
 
 <br>
 
@@ -1245,9 +1273,9 @@ function billing() {
 ## 빌키확정
 
 ### 빌키확정 설명
-- 빌키확정은 빌링 결제창 인증 결과의 tid로 bid(빌키)를 발급받는 과정 입니다.
+- 빌키확정은 Server 승인 모델의 빌링 결제창 인증 결과의 tid로 bid(빌키)를 발급받는 과정 입니다. Client 승인 모델은 빌키확정 API를 호출하지 않습니다.
 - `returnUrl`로 응답된 tid로 `/v1/subscribe/{tid}/issue` API를 호출하면 bid(빌키)가 응답 됩니다.
-- 인증 후 10분이 지나면 `U157`이 응답 됩니다. 이 경우 [빌링 결제창 호출](#빌링-결제창-호출)부터 다시 진행 해주세요.
+- 인증 후 10분이 지나면 `U157`이 응답 됩니다. 이 경우 [빌링 결제창 호출](#server-승인-모델-빌링-결제창)부터 다시 진행 해주세요.
 
 <br>
 
@@ -1308,7 +1336,8 @@ Content-type: application/json
 
 > #### ⚠️ 중요
 > 성공 여부는 HTTP 상태가 아니라 `resultCode`로 판정 합니다.  
-> bid(빌키)는 가맹점 서버에 안전하게 저장하고, 브라우저로 전달하지 않습니다.
+> Server 승인 모델에서는 bid(빌키)를 가맹점 서버에 안전하게 저장하고, 브라우저로 전달하지 않습니다.  
+> Client 승인 모델은 bid(빌키)가 `returnUrl`로 응답 됩니다.
 
 <br>
 
@@ -1356,11 +1385,158 @@ Authorization: Basic <credentials> or Bearer <token>
 <br>
 
 
+## Client 승인 모델 빌링 결제창
+### Client 승인 모델 Over-view
+<img src="../image/payment-subscribe-window-client.svg" width="800px">  
+
+### Client 승인 모델 연동 순서
+Client 승인 모델은 [빌링 결제창 호출](#client-승인-모델-빌링-결제창), [빌키승인](#빌키-승인), [빌키삭제](#빌키-삭제) 순서로 연동 합니다.
+
+- `R1_`로 시작하는 [클라이언트 키](../common/api.md#클라이언트-키)로 결제창을 `isBill: true`로 호출 합니다.
+- 결제자가 결제수단을 인증하면 나이스페이가 bid(빌키)를 발급 합니다. `isPay: true`이면 첫 결제까지 승인 합니다.
+- 나이스페이는 최종 결과를 `returnUrl`로 POST 합니다. 성공이면 bid(빌키)가 포함 됩니다.
+- 가맹점 서버는 [빌키확정](#빌키확정) API를 호출하지 않습니다.
+
+<br>
+
+> #### ⚠️ 중요
+> `isPay: true`로 연 결제창은 인증이 끝나면 첫 결제가 바로 승인 됩니다.  
+> 결제창의 버튼은 "등록하기"로 표시되므로, 결제창을 열기 전에 구매자에게 첫 결제 금액이 바로 청구된다고 안내해 주세요.  
+> 인증 거래번호(tid)로 [승인](../api/payment-window-server.md#승인) API(`/v1/payments/{tid}`)를 호출하면 `U174`로 거절 됩니다.
+
+<br>
+
+### 샘플 코드 (빌키 발급만)
+
+```html
+<script src="https://pay.nicepay.co.kr/v1/js/"></script>
+<script>
+function issueBillkey() {
+  AUTHNICE.requestPay({
+    clientId: 'R1_xxxxxxxxxxxxxxxx',
+    method: 'card',
+    isBill: true,
+    amount: 0,
+    orderId: 'your-unique-orderid',
+    goodsName: '정기구독',
+    mallUserId: 'user-1234',
+    returnUrl: 'https://your.site.com/billing/return',
+    fnError: function (result) {
+      alert('개발자확인용 : ' + result.errorMsg + '')
+    }
+  });
+}
+</script>
+```
+
+<br>
+
+### 샘플 코드 (빌키 발급과 첫 결제)
+
+```html
+<script src="https://pay.nicepay.co.kr/v1/js/"></script>
+<script>
+function issueBillkeyAndPay() {
+  AUTHNICE.requestPay({
+    clientId: 'R1_xxxxxxxxxxxxxxxx',
+    method: 'card',
+    isBill: true,
+    isPay: true,
+    amount: 1004,
+    orderId: 'your-unique-orderid',
+    goodsName: '정기구독',
+    mallUserId: 'user-1234',
+    returnUrl: 'https://your.site.com/billing/return',
+    fnError: function (result) {
+      alert('개발자확인용 : ' + result.errorMsg + '')
+    }
+  });
+}
+</script>
+```
+
+<br>
+
+### Client 승인 모델 요청 명세
+[결제창 요청 명세](../api/payment-window-client.md#공통)와 같고, 아래 항목의 값이 다르거나 추가 됩니다.
+
+| Parameter  | Type    | 필수 | Byte | 설명 |
+|:----------:|:-------:|:----:|:----:|:-----|
+| isBill     | Boolean | O    | -    | 빌링 결제창 호출 여부<br>true : 빌링 결제창(기존 Y도 받습니다)<br>- 일반결제에서는 보내지 않습니다. |
+| isPay      | Boolean |      | -    | 첫 결제 여부<br>true : 빌키 발급과 첫 결제<br>- 보내지 않으면 빌키만 발급 합니다.<br>- `true` 외의 값은 보내지 않은 것으로 처리 합니다. |
+| amount     | Integer | O    | 12   | 결제금액<br>`isPay`가 없으면 `0`만 허용 합니다.<br>`isPay: true`이면 0원보다 커야 하며, 이 금액으로 첫 결제를 승인 합니다. |
+| method     | String  | O    | 20   | 결제수단<br>[지원 결제수단](#지원-결제수단)만 허용 합니다. |
+| orderId    | String  | O    | 64   | 가맹점에서 관리하는 Unique한 주문번호<br>요청마다 새 orderId를 보냅니다.<br>- 결제됐거나, 빌키 발급을 마쳤거나 진행 중인 orderId는 다시 쓸 수 없습니다. |
+| mallUserId | String  | △    | 20   | 상점에서 관리하는 사용자 아이디<br>카카오페이, 네이버페이, 토스페이는 필수 |
+| subMerchantName | String | △ | 100 | 네이버페이 하위 가맹점명<br>네이버페이(`naverpayCard`, `naverpayPoint`)는 필수 |
+| cardQuota  | String  |      | -    | 보내지 않습니다.<br>- 값과 상관없이 거절 됩니다.<br>- 첫 결제는 일시불 입니다. |
+
+<br>
+
+### Client 승인 모델 응답 명세
+[결제창 응답 명세](../api/payment-window-client.md#응답-명세-client-승인-모델)와 같고, 아래 항목의 값이 다르거나 추가 됩니다.
+
+| Parameter  | Type    | 필수   | Byte | 설명 |
+|:----------:|:-------:|:------:|:----:|:-----|
+| resultCode | String  | O      | 4    | 결과코드<br>0000 : 빌키 발급(`isPay: true`이면 첫 결제까지) 성공 |
+| status     | String  |        | 20   | 처리상태<br>빌키 발급만 : issued, failed<br>빌키 발급과 첫 결제 : paid, failed |
+| bid        | String  | 성공시 | 30   | 빌키<br>다음 결제부터 [빌키승인](#빌키-승인)에 사용 합니다. |
+| tid        | String  |        | 30   | 거래번호<br>첫 결제까지 성공하면 결제 거래번호 입니다.<br>그 밖의 결과(빌키 발급만, 실패)는 인증 거래번호이며, 승인 API에 쓰지 않습니다. |
+| amount     | Integer | O      | 12   | 결제금액<br>빌키 발급만이면 `0` |
+| signature  | String  | 성공시 | 256  | 위변조 검증 데이터<br>- 빌키 발급만 : hex(sha256(tid + bid + ediDate + SecretKey))<br>- 빌키 발급과 첫 결제 : hex(sha256(tid + amount + ediDate + SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다. |
+| ediDate    | String  | 성공시 | -    | 응답전문생성일시<br>ISO 8601 형식 |
+| authDate   | String  |        | -    | 인증일자<br>- 빌키 발급만 응답 됩니다. |
+
+<br>
+
+### Client 승인 모델 결과 처리
+- `returnUrl`로 받은 `signature`, `amount`, `orderId`를 검증한 뒤 bid(빌키)를 가맹점 서버에 안전하게 저장 합니다.
+- 첫 결제 승인이 실패하면 발급된 빌키는 폐기되고 `bid`는 응답되지 않습니다.
+- 발급 뒤에는 [빌키승인](#빌키-승인), [빌키삭제](#빌키-삭제) API를 그대로 사용 합니다.
+
+<br>
+
+### 결과를 확인하지 못한 경우
+`resultCode`가 `P026`이면 결과를 확인하지 못한 것입니다.
+
+- 빌키 발급만 : 응답된 `tid`로 [빌키확정 결과 조회](#빌키확정-결과-조회)(`GET /v1/subscribe/{tid}/issue`)를 호출 합니다.
+- 빌키 발급과 첫 결제 : `orderId`로 [거래를 조회](../api/status-transaction.md#거래조회orderid-활용) 합니다.
+  - 결제된 거래가 있으면 `bid`를 받지 못한 상태이므로 나이스페이에 문의 합니다.
+  - 결제된 거래가 없으면 새 `orderId`로 결제창을 다시 호출 합니다.
+
+<br>
+
+### Client 승인 모델 응답코드
+아래 코드는 결제창을 열기 전에 거절하는 코드 입니다. `U174`는 승인 API의 응답코드 입니다.
+
+| resultCode | 설명 | 조건 |
+|:----------:|:-----|:-----|
+| P053 | 빌링 결제(1TR)를 지원하지 않는 결제수단[{0}] 입니다. | 지원하지 않는 `method` |
+| P054 | 빌링 결제(1TR) 요청 정보 길이 [{0}]가 최대길이 [{1}] 보다 큰값 입니다. | 요청 항목이 4000바이트 초과 |
+| P055 | 빌링 결제(1TR) 결제창을 사용할 수 없는 가맹점입니다. | 사용할 수 없는 가맹점 |
+| P056 | 빌키 발급(1TR) 요청은 결제금액 0원만 허용합니다. | `isPay` 없이 `amount`가 0원 초과 |
+| P057 | 필드명:[{0}],데이터:[{1}] 는 빌링 결제(1TR) 결제창에서만 사용할 수 있습니다. | `isBill: true` 없이, 또는 `R2_` 요청에 `isPay: true` |
+| P058 | 빌링 결제(1TR) 결제창은 할부(cardQuota)를 지정할 수 없습니다. | `cardQuota`를 보냄 |
+| U174 | 1TR 빌링 인증 결과로 일반 승인을 요청할 수 없습니다. | 인증 거래번호로 승인 API(`/v1/payments/{tid}`) 호출 |
+
+아래는 결제창 공통 코드 중 Client 승인 모델 빌링에서 확인할 조건 입니다. 메시지는 [API 응답코드](../common/code.md#api-응답코드)를 확인해 주세요.
+
+| resultCode | 조건 |
+|:----------:|:-----|
+| P007 | 필수 항목 누락 |
+| P009 | 항목의 길이 초과 |
+| P013 | `isPay: true`인데 `amount`가 0원, 또는 음수 |
+| P015 | orderId 중복 |
+| P025 | Client 승인 모델이 아닌 가맹점 |
+| P036 | 면세금액 초과 |
+
+<br>
+
 ## 빌키 승인
 
 - 빌키 승인은 발급된 bid(빌키)를 통해 💳 결제(승인) 처리를 의미 합니다.
 - 등록된 빌키를 통해 `/v1/subscribe/{bid}/payments` API를 호출하면 💳 결제(승인) 처리가 됩니다.
-- 빌키 승인을 위해 [빌키확정](#빌키확정)과정의 선행이 필요 합니다.
+- 빌키 승인을 위해 bid(빌키) 발급이 선행되어야 합니다. Server 승인 모델은 [빌키확정](#빌키확정)으로, Client 승인 모델은 빌링 결제창에서 발급 받습니다.
 
 <br>
 

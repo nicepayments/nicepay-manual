@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="799" viewBox="0 0 760 799">
+<rect x="0.5" y="0.5" width="759" height="798" rx="12" fill="#ffffff" stroke="#e3e8ee"/>
+<line x1="130" y1="58" x2="130" y2="765" stroke="#e3e8ee" stroke-width="2"/>
+<line x1="380" y1="58" x2="380" y2="765" stroke="#e3e8ee" stroke-width="2"/>
+<line x1="630" y1="58" x2="630" y2="765" stroke="#e3e8ee" stroke-width="2"/>
+<rect x="584" y="380" width="142" height="106" rx="10" fill="#f3f6ff" stroke="#1f5eff" stroke-opacity="0.55"/>
+<rect x="594" y="370" width="79" height="20" rx="10" fill="#1f5eff"/>
+<text x="633.7" y="384.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">isPay: true</text>
+<rect x="66.1" y="22" width="127.8" height="30" rx="15" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="130.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Client Browser</text>
+<rect x="343.4" y="22" width="73.2" height="30" rx="15" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="380.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Server</text>
+<rect x="591.4" y="22" width="77.1" height="30" rx="15" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="630.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Nicepay</text>
+<rect x="60" y="93" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="86.0" y="107.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 1</text>
+<text x="124.0" y="108.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">빌링 결제창 호출</text>
+<line x1="134.0" y1="132" x2="629.0" y2="132" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M628.0,132.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="295.2" cy="147.0" r="8" fill="#1f5eff"/><text x="295.2" y="151.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="309.2" y="151.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">JS SDK로 빌링 결제창 호출</text>
+<text x="380.0" y="168.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#8792a2" text-anchor="middle">isBill: true (+ isPay: true)</text>
+<path d="M636,132 C662,132 662,220 636,220" fill="none" stroke="#a3acb9" stroke-width="1.4"/>
+<text x="668.0" y="171.5" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#8792a2" text-anchor="start">결제수단</text>
+<text x="668.0" y="188.5" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#8792a2" text-anchor="start">인증</text>
+<circle cx="630" cy="220" r="3" fill="#414552"/>
+<rect x="60" y="251" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="86.0" y="265.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 2</text>
+<text x="124.0" y="266.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">빌키 발급</text>
+<circle cx="630" cy="298" r="3" fill="#414552"/>
+<path d="M636,298 C662,298 662,352 636,352" fill="none" stroke="#a3acb9" stroke-width="1.4"/>
+<text x="668.0" y="320.5" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#8792a2" text-anchor="start">빌키(bid)</text>
+<text x="668.0" y="337.5" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#8792a2" text-anchor="start">발급</text>
+<circle cx="630" cy="352" r="3" fill="#414552"/>
+<circle cx="630" cy="406" r="3" fill="#414552"/>
+<path d="M636,406 C662,406 662,460 636,460" fill="none" stroke="#a3acb9" stroke-width="1.4"/>
+<text x="668.0" y="428.5" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#8792a2" text-anchor="start">첫 결제</text>
+<text x="668.0" y="445.5" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#8792a2" text-anchor="start">승인</text>
+<circle cx="630" cy="460" r="3" fill="#414552"/>
+<rect x="60" y="509" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="86.0" y="523.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 3</text>
+<text x="124.0" y="524.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">결과 수신</text>
+<line x1="626.0" y1="548" x2="131.0" y2="548" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M132.0,548.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="292.2" cy="563.0" r="8" fill="#1f5eff"/><text x="292.2" y="567.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="306.2" y="567.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">returnUrl 로 최종 결과 전달</text>
+<text x="380.0" y="584.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11" font-weight="400" fill="#8792a2" text-anchor="middle">성공이면 bid 포함</text>
+<path d="M124,548 C98,548 98,628 124,628" fill="none" stroke="#a3acb9" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="134.0" y1="628" x2="379.0" y2="628" stroke="#a3acb9" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M378.0,628.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="195.6" cy="643.0" r="8" fill="#1f5eff"/><text x="195.6" y="647.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="209.6" y="647.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">최종 결과, bid 수신</text>
+<text x="255.0" y="664.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11" font-weight="400" fill="#8792a2" text-anchor="middle">signature, amount, orderId 체크</text>
+<path d="M386,628 C412,628 412,708 386,708" fill="none" stroke="#a3acb9" stroke-width="1.4"/>
+<circle cx="386" cy="708" r="3" fill="#a3acb9"/>
+<text x="418.0" y="663.5" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#8792a2" text-anchor="start">검증 후</text>
+<text x="418.0" y="680.5" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#8792a2" text-anchor="start">bid 저장</text>
+<line x1="376.0" y1="708" x2="131.0" y2="708" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M132.0,708.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<text x="255.0" y="727.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="middle">정기결제 등록 완료</text>
+<text x="380.0" y="777.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="400" fill="#8792a2" text-anchor="middle">이후 빌키(bid)로 빌키승인, 빌키삭제 API를 호출합니다</text>
+</svg>
