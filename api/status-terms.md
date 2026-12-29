@@ -18,8 +18,8 @@
 
 ### 샘플 코드
 ```bash
-curl -X GET 'https://api.nicepay.co.kr/v1/terms?termsType={약관유형}'
--H 'Content-Type: application/json' 
+curl -X GET 'https://api.nicepay.co.kr/v1/terms?termsType={약관유형}' \
+-H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMT...'
 
 ```

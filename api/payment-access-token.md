@@ -20,9 +20,9 @@
 
 ### 샘플 코드
 ```bash
-curl -X POST "https://api.nicepay.co.kr/v1/access-token" 
--H "Content-Type: application/json" 
--H "Authorization: Basic YWYwZDExNjIzNmRm..."
+curl -X POST "https://api.nicepay.co.kr/v1/access-token" \
+-H "Content-Type: application/json" \
+-H "Authorization: Basic YWYwZDExNjIzNmRm..."
 ```
 
 <br>

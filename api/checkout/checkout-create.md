@@ -30,10 +30,10 @@
 ### 요청명세
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/checkout'
--H 'Content-type: application/json'
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...'
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/checkout' \
+-H 'Content-type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...' \
+-d '{
     "sessionId": "unique_sessionId",
     "orderId": "unique_orderId",
     "method": "card",

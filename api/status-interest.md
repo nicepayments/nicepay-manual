@@ -11,8 +11,8 @@
 ### 샘플 코드
 ```bash
 
-curl -X GET 'https://api.nicepay.co.kr/v1/card/interest-free?useAuth=true&ediDate={ISO 8601 형식 날짜 표현}' 
--H 'Content-Type: application/json' 
+curl -X GET 'https://api.nicepay.co.kr/v1/card/interest-free?useAuth=true&ediDate={ISO 8601 형식 날짜 표현}' \
+-H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMT...'
 
 ```

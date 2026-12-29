@@ -205,9 +205,9 @@ Authorization: Bearer <token>
 Access token API호출을 위해 Basic 인증 스킴이 활용되며, `Credentials` 생성 방법은 [Basic auth 가이드](api.md#basic-auth)를 참고 해주세요.  
 
 ```cURL
-curl -X POST "https://api.nicepay.co.kr/v1/access-token" 
--H "Content-Type: application/json" 
--H "Authorization: Basic YWYwZDExNjIzNmRm..."
+curl -X POST "https://api.nicepay.co.kr/v1/access-token" \
+-H "Content-Type: application/json" \
+-H "Authorization: Basic YWYwZDExNjIzNmRm..."
 ```
 
 <br>

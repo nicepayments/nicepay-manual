@@ -42,8 +42,8 @@
 가맹점에서 보내는 header의 토큰 값으로 가맹점의 웹훅 URL 정보를 조회하여 반환합니다.
 
 ```bash
-curl -X GET 'https://api.nicepay.co.kr/v1/webhook'
--H 'Content-type: application/json'
+curl -X GET 'https://api.nicepay.co.kr/v1/webhook' \
+-H 'Content-type: application/json' \
 -H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...'
 ```
 

@@ -39,10 +39,10 @@
 ### 요청 명세
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/webhook'
--H 'Content-type: application/json'
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...'
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/webhook' \
+-H 'Content-type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...' \
+-d '{
     "method": "card",
     "url": "https://merchant.co.kr/webhook",
     "managerEmail": "manager@nicepay.co.kr"

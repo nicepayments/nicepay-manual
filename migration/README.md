@@ -742,10 +742,10 @@ Content-type: json
 ### 샘플 코드
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200708A058' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3Zjgz...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200708A058' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3Zjgz...' \
+-d '{
     "amount" : 1004
 }'
 ```
@@ -1100,10 +1100,10 @@ Accept: application/x-www-form-urlencoded
 ### 샘플 코드
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/check-amount/nicuntct1m0101210727200708A058' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3Zjgz...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/check-amount/nicuntct1m0101210727200708A058' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3Zjgz...' \
+-d '{
     "amount" : 1004
 }' 
 ```
@@ -1254,10 +1254,10 @@ function billing() {
 ### 샘플 코드 (빌키확정)
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' \
+-d '{
 	"amount": 0
 	,"ediDate": "2026-11-21T10:00:00.000+09:00"
 	,"signData": "{위변조 검증 Data}"
@@ -1370,13 +1370,13 @@ Authorization: Basic <credentials> or Bearer <token>
 ### 샘플 코드
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/BIKYnicuntct2m2107272028532670/payments' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/BIKYnicuntct2m2107272028532670/payments' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' \
+-d '{
     "orderId": "merchant-order-id",
     "amount": 1004,
-    "goodsName": ＂나이스상품",
+    "goodsName": "나이스상품",
     "cardQuota": 0,
     "useShopInterest": false
 }'
@@ -1525,10 +1525,10 @@ Content-type: application/json
 ### 샘플 코드
 
 ``` bash
-curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/BIKYnicuntct2m2107272028532670/expire' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/BIKYnicuntct2m2107272028532670/expire' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM...' \
+-d '{
     "orderId": "merchant-order-id"
 }'
 ```
@@ -1612,13 +1612,13 @@ Content-type: application/json
 #### 샘플 코드
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/receipt' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjQ4...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/receipt' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjQ4...' \
+-d '{
     "orderId" : "merchant-order-id",
     "amount" : 1000,
-    "goodsName" : ＂나이스상품",
+    "goodsName" : "나이스상품",
     "receiptType" : "individual",
     "receiptNo" : "01012341234",
     "supplyAmt" : 250,
@@ -1698,10 +1698,10 @@ Content-type: application/json
 #### 샘플 코드
 
 ``` bash
-curl -X POST 'https://api.nicepay.co.kr/v1/receipt/nicuntct1m04012107272036221413/cancel' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMTQ4M2...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/receipt/nicuntct1m04012107272036221413/cancel' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMTQ4M2...' \
+-d '{
     "orderId" : "merchant-order-id",
     "reason" : "sample-code"
 }'
@@ -1773,8 +1773,8 @@ Content-type: application/json
 #### 샘플 코드
 
 ``` bash
-curl -X GET 'https://api.nicepay.co.kr/v1/receipt/nicuntct1m04012107272036221413' 
--H 'Content-Type: application/json' 
+curl -X GET 'https://api.nicepay.co.kr/v1/receipt/nicuntct1m04012107272036221413' \
+-H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMTQ4M2...' 
 ```
 
@@ -1845,15 +1845,15 @@ Content-type: application/json
 ### 샘플 코드
 
 ```bash
-curl -X POST "https://api.nicepay.co.kr/v1/epay/"
--H 'Content-Type: application/json' 
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM...' 
--D '{
+curl -X POST "https://api.nicepay.co.kr/v1/epay/" \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM...' \
+-d '{
     "orderId": "merchant-order-id",
     "encData": "3e5219ba1e488866a3552695e9...",
     "amount": 1004,
     "goodsName": "나이스상품",
-    "cardCode": 01,
+    "cardCode": "01",
     "cardQuota": 0,
     "useShopInterest": false
 }'
@@ -2030,8 +2030,8 @@ Content-type: application/json
 ### 샘플 코드
 
 ```bash
-curl -X GET 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200125A056' 
--H 'Content-Type: application/json' 
+curl -X GET 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200125A056' \
+-H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMT...'
 ```
 
@@ -2213,8 +2213,8 @@ Content-type: application/json
 ### 샘플 코드
 
 ```bash
-curl -X GET 'https://api.nicepay.co.kr/v1/terms?termsType={약관유형}'
--H 'Content-Type: application/json' 
+curl -X GET 'https://api.nicepay.co.kr/v1/terms?termsType={약관유형}' \
+-H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMT...'
 ```
 
@@ -2266,8 +2266,8 @@ Content-type: application/json
 ### 샘플 코드
 
 ```bash
-curl -X GET 'https://api.nicepay.co.kr/v1/card/event?amount={금액}&useAuth=false&ediDate={ISO 8601 형식}&...' 
--H 'Content-Type: application/json' 
+curl -X GET 'https://api.nicepay.co.kr/v1/card/event?amount={금액}&useAuth=false&ediDate={ISO 8601 형식}&...' \
+-H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMT...'
 ```
 
@@ -2331,8 +2331,8 @@ Content-type: application/json
 ### 샘플 코드
 
 ```bash
-curl -X GET 'https://api.nicepay.co.kr/v1/card/interest-free?useAuth=true&ediDate={ISO 8601 형식 날짜 표현}' 
--H 'Content-Type: application/json' 
+curl -X GET 'https://api.nicepay.co.kr/v1/card/interest-free?useAuth=true&ediDate={ISO 8601 형식 날짜 표현}' \
+-H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3ZjgzMT...'
 ```
 
@@ -2427,10 +2427,10 @@ Content-type: application/json
 ### 샘플 코드
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200125A056/cancel' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200125A056/cancel' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' \
+-d '{
     "reason" : "sample-code",
     "orderId" : "merchant-order-id"
 }'
@@ -2616,11 +2616,11 @@ Content-type: application/json
 ### 샘플 코드
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/payments/netcancel' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' 
--D '{
-    "orderID" : "your-order-id”,
+curl -X POST 'https://api.nicepay.co.kr/v1/payments/netcancel' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' \
+-d '{
+    "orderID" : "your-order-id"
 }'
 ```
 

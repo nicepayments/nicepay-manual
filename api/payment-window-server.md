@@ -189,10 +189,10 @@ Accept: application/x-www-form-urlencoded
 
 ### 샘플 코드
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200708A058' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3Zjgz...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200708A058' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3Zjgz...' \
+-d '{
     "amount" : 1004
 }'
 ```
