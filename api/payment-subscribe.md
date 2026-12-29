@@ -27,13 +27,13 @@
 
 ### 지원 결제수단
 
-| method        | 결제수단            | mallUserId |
-|:-------------:|:---------------:|:----------:|
-| card          | 신용카드            | 선택         |
-| kakaopay      | 카카오페이           | 필수         |
-| naverpayCard  | 네이버페이-신용카드      | 필수         |
-| naverpayPoint | 네이버페이-포인트       | 필수         |
-| tosspay       | 토스페이            | 필수         |
+| method        | 결제수단            | mallUserId | subMerchantName |
+|:-------------:|:---------------:|:----------:|:---------------:|
+| card          | 신용카드            | 선택         | 필수 아님           |
+| kakaopay      | 카카오페이           | 필수         | 필수 아님           |
+| naverpayCard  | 네이버페이-신용카드      | 필수         | 필수              |
+| naverpayPoint | 네이버페이-포인트       | 필수         | 필수              |
+| tosspay       | 토스페이            | 필수         | 필수 아님           |
 
 <br>
 
@@ -63,7 +63,7 @@ function billing() {
 <br>
 
 ### 빌링 결제창 요청 명세
-[결제창 요청 명세](./payment-window-server.md#공통)와 같고, 아래 항목의 값이 다릅니다.
+[결제창 요청 명세](./payment-window-server.md#공통)와 같고, 아래 항목의 값이 다르거나 추가 됩니다.
 
 | Parameter  | Type    | 필수 | Byte | 설명 |
 |:----------:|:-------:|:----:|:----:|:-----|
@@ -72,6 +72,7 @@ function billing() {
 | method     | String  | O    | 20   | 결제수단<br>[지원 결제수단](#지원-결제수단)만 허용 합니다. |
 | orderId    | String  | O    | 64   | 가맹점에서 관리하는 Unique한 주문번호<br>요청마다 새 orderId를 보냅니다.<br>- 이미 쓴 orderId는 다시 쓰지 않습니다. |
 | mallUserId | String  | △    | 20   | 상점에서 관리하는 사용자 아이디<br>카카오페이, 네이버페이, 토스페이는 필수 |
+| subMerchantName | String | △ | 100 | 네이버페이 하위 가맹점명<br>네이버페이(`naverpayCard`, `naverpayPoint`)는 필수 |
 
 <br>
 
