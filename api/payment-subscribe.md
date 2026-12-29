@@ -228,6 +228,36 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments'
 }'
 ```
 
+네이버페이 빌키는 `mallUserId`를 함께 보냅니다.
+
+```bash
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' \
+-d '{
+    "orderId": "{상점 거래 고유번호}",
+    "amount": 500,
+    "goodsName": "테스트 상품",
+    "cardQuota": 0,
+    "useShopInterest": false,
+    "mallUserId": "{상점 사용자 아이디}"
+}'
+```
+
+토스페이 빌키는 `mallUserId`를 함께 보내고, `cardQuota`와 `useShopInterest`는 보내지 않습니다.
+
+```bash
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' \
+-d '{
+    "orderId": "{상점 거래 고유번호}",
+    "amount": 500,
+    "goodsName": "테스트 상품",
+    "mallUserId": "{상점 사용자 아이디}"
+}'
+```
+
 <br>
 
 ### 요청 명세 (Body)
@@ -245,8 +275,9 @@ Content-type: application/json;charset=utf-8
 | orderId         | String  | O    | 64   | 상점 거래 고유번호<br>가맹점에서 관리하는 Unique한 주문번호 또는 결제번호<br>결제된 orderId로   재호출 불가            |
 | amount          | Integer | O    | 12   | 결제 금액                                                        |
 | goodsName       | String  | O    | 40   | 상품명                                                           |
-| cardQuota       | String  | O    | 2    | 할부개월<br> 0:일시불, 2:2개월, 3:3개월   …                                   |
-| useShopInterest | Boolean | O    | -    | 상점분담무이자 사용여부 (현재 false만 사용 가능)<br>false : 유이자                                                   |
+| cardQuota       | String  | △    | 2    | 할부개월<br> 0:일시불, 2:2개월, 3:3개월   …<br>토스페이는 보내지 않습니다(보내면 `U143`). 그 외 결제수단은 필수 |
+| useShopInterest | Boolean | △    | -    | 상점분담무이자 사용여부 (현재 false만 사용 가능)<br>false : 유이자<br>토스페이는 보내지 않습니다(보내면 `U143`). 그 외 결제수단은 필수       |
+| mallUserId      | String  | △    | 20   | 상점에서 관리하는 사용자 아이디<br>네이버페이, 토스페이는 필수                                                            |
 | buyerName       | String  | 　   | 30   | 구매자 이름                                                      |
 | buyerTel        | String  | 　   | 20   | 구매자 전화번호<br>하이픈(-) 없이 숫자만   입력                                     |
 | buyerEmail      | String  | 　   | 60   | 구매자 이메일                                                    |
@@ -373,6 +404,18 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/expire'
 }'
 ```
 
+네이버페이, 토스페이 빌키는 `reason`을 함께 보냅니다.
+
+```bash
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/expire' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' \
+-d '{
+    "orderId": "{상점 거래 고유번호}",
+    "reason": "{삭제 사유}"
+}'
+```
+
 <br>
 
 ### 요청 명세 (Body)
@@ -386,6 +429,7 @@ Content-type: application/json;charset=utf-8
 | Parameter     | Type   | 필수 | Byte | 설명                                                          |
 |---------------|--------|------|------|---------------------------------------------------------------|
 | orderId       | String | O    | 64   | 상점 거래 고유번호<br>가맹점에서 관리하는 Unique한 주문번호 또는 결제번호           |
+| reason        | String | △    | 100  | 삭제 사유<br>네이버페이, 토스페이는 필수                                |
 | ediDate       | String | 　   | -    | 전문생성일시<br> ISO 8601 형식                                                 |
 | signData      | String | 　   | 256  | 위변조 검증 Data<br>생성규칙 : hex(sha256(orderId + bid +   ediDate + SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.     |
 | returnCharSet | String | 　   | 10   | 응답파라메터 인코딩 방식<br>가맹점 서버의 encoding 방식 전달<br>예시) utf-8(Default) / euc-kr                                 |	
