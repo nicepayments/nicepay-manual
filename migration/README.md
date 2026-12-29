@@ -2025,7 +2025,7 @@ Content-type: application/json;charset=utf-8
 |:--------------|:----:|:----:|:-----:|:---------------------------------------------------------------------------------------------------------|
 | orderDate     |  S   |  O   |   8   | 주문일자<br>YYYYMMDD                                                                                         |
 | ediDate       |  S   |  　   |   -   | 전문생성일시<br> ISO 8601 형식                                                                                   |
-| signData      |  S   |  　   |  256  | 위변조 검증 Data<br>생성규칙 : hex(sha256(tid + ediDate +   SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.  |
+| signData      |  S   |  　   |  256  | 위변조 검증 Data<br>생성규칙 : hex(sha256(orderId + ediDate +   SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.  |
 | returnCharSet |  S   |  　   |  10   | 응답파라메터 인코딩 방식<br> 가맹점 서버의 encoding 방식 전달<br>예시) utf-8(Default) / euc-kr                                  |
 
 <br>
