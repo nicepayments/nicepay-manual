@@ -42,12 +42,12 @@
 ### 요청 명세
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/webhook/{method}/update'
--H 'Content-type: application/json'
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...'
+curl -X POST 'https://api.nicepay.co.kr/v1/webhook/{method}/update' \
+-H 'Content-type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...' \
 -d '{
   "url": "웹훅 통보 URL",
-  "managerEmail": "가맹점 관리자 이메일",
+  "managerEmail": "가맹점 관리자 이메일"
 }'
 ```
 

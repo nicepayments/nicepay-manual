@@ -30,9 +30,9 @@ sessionId로 거래 승인난 경우(체크아웃 거래조회 시 거래건이 
 ### 요청 명세
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/payments/checkout/{sessionId}/cancel'
--H 'Content-type: application/json'
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...'
+curl -X POST 'https://api.nicepay.co.kr/v1/payments/checkout/{sessionId}/cancel' \
+-H 'Content-type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...' \
 -d '{
   "orderId": "unique_orderId",
   "reason": "결제취소 사유"

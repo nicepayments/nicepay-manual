@@ -206,10 +206,10 @@ Accept: application/x-www-form-urlencoded
 
 #### 결제(승인) API 호출
 ```bash
-curl -X POST 'https://sandbox-api.nicepay.co.kr/v1/payments/UT0000113m01012110051656331001'
--H 'Content-Type: application/json' 
--H 'Authorization: Basic NThlM2I1Nzg1NTVlNDU3MzhkNmI1NjllNTNkNWFlNTQ6NGYxM2NhMjY3ZGZhNGZjNjk2NDE0OGJlZGNkYTE1ZWY=' 
--D '{
+curl -X POST 'https://sandbox-api.nicepay.co.kr/v1/payments/UT0000113m01012110051656331001' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic NThlM2I1Nzg1NTVlNDU3MzhkNmI1NjllNTNkNWFlNTQ6NGYxM2NhMjY3ZGZhNGZjNjk2NDE0OGJlZGNkYTE1ZWY=' \
+-d '{
   "amount" : 1004
 }'
 ```

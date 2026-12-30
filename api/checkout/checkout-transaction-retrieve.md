@@ -30,8 +30,8 @@ sessionId로 결제가 발생한 거래 건에 대해서, tid, orderId로 거래
 ### 요청 명세
 
 ```bash
-curl -X GET 'https://api.nicepay.co.kr/v1/payments/checkout/{sessionId}'
--H 'Content-type: application/json'
+curl -X GET 'https://api.nicepay.co.kr/v1/payments/checkout/{sessionId}' \
+-H 'Content-type: application/json' \
 -H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...'
 ```
 

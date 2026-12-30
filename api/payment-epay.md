@@ -4,15 +4,15 @@
 
 ### 샘플 코드
 ```bash
-curl -X POST "https://api.nicepay.co.kr/v1/epay/" 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM...' 
--D '{
+curl -X POST "https://api.nicepay.co.kr/v1/epay/" \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM...' \
+-d '{
     "orderId": "merchant-order-id",
     "encData": "3e5219ba1e488866a3552695e9...",
     "amount": 1004,
     "goodsName": "나이스상품",
-    "cardCode": 01,
+    "cardCode": "01",
     "cardQuota": 0,
     "useShopInterest": false
 }'

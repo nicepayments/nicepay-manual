@@ -102,10 +102,10 @@ function billing() {
 ### 샘플 코드 (빌키확정)
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' \
+-d '{
 	"amount": 0
 	,"ediDate": "2026-11-21T10:00:00.000+09:00"
 	,"signData": "{위변조 검증 Data}"
@@ -216,10 +216,10 @@ Authorization: Basic <credentials> or Bearer <token>
 
 ### 샘플 코드
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' \
+-d '{
 	"orderId":"{상점 거래 고유번호}"
 	,"amount":500
 	,"goodsName":"테스트 상품"
@@ -396,10 +396,10 @@ Content-type: application/json
 
 ### 샘플 코드
 ``` bash
-curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/expire' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/expire' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM...' \
+-d '{
     "orderId": "{상점 거래 고유번호}"
 }'
 ```

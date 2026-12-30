@@ -33,10 +33,10 @@
 ### 샘플 코드
 ```bash
 
-curl -X POST 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200125A056/cancel' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' 
--D '{
+curl -X POST 'https://api.nicepay.co.kr/v1/payments/nicuntct1m0101210727200125A056/cancel' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' \
+-d '{
     "reason" : "sample-code",
     "orderId" : "merchant-order-id"
 }'
@@ -219,11 +219,11 @@ Content-type: application/json
 ### 샘플 코드
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/payments/netcancel' 
--H 'Content-Type: application/json' 
--H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' 
--D '{
-    "orderID" : "your-order-id”,
+curl -X POST 'https://api.nicepay.co.kr/v1/payments/netcancel' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' \
+-d '{
+    "orderID" : "your-order-id"
 }'
 ```
 

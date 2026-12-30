@@ -31,10 +31,9 @@
 ### 요청 명세
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/checkout/{sessionId}/expire'
--H 'Content-type: application/json'
+curl -X POST 'https://api.nicepay.co.kr/v1/checkout/{sessionId}/expire' \
+-H 'Content-type: application/json' \
 -H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...'
-'
 ```
 #### 공통
 
