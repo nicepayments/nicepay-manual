@@ -69,7 +69,9 @@ Server 승인 모델은 [빌링 결제창 호출](#server-승인-모델-빌링-�
 
 ### 샘플 코드 (빌링 결제창 호출)
 
-```html
+웹 문서에서 파란색으로 표시한 줄은 필수 항목 입니다.
+
+```html hl_lines="5 6 7 8 9 10 12"
 <script src="https://pay.nicepay.co.kr/v1/js/"></script>
 <script>
 function billing() {
@@ -272,7 +274,9 @@ Client 승인 모델은 [빌링 결제창 호출](#client-승인-모델-빌링-�
 
 ### 샘플 코드 (빌키 발급만)
 
-```html
+웹 문서에서 파란색으로 표시한 줄은 필수 항목 입니다.
+
+```html hl_lines="5 6 7 8 9 10 12"
 <script src="https://pay.nicepay.co.kr/v1/js/"></script>
 <script>
 function issueBillkey() {
@@ -297,7 +301,9 @@ function issueBillkey() {
 
 ### 샘플 코드 (빌키 발급과 첫 결제)
 
-```html
+웹 문서에서 파란색으로 표시한 줄은 필수 항목 입니다.
+
+```html hl_lines="5 6 7 9 10 11 13"
 <script src="https://pay.nicepay.co.kr/v1/js/"></script>
 <script>
 function issueBillkeyAndPay() {
