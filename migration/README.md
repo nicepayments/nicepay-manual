@@ -1641,8 +1641,8 @@ Content-type: application/json;charset=utf-8
 | orderId         |  String  |   O   |   64   | 상점 거래 고유번호<br>가맹점에서 관리하는 Unique한 주문번호 또는 결제번호<br>결제된 orderId로   재호출 불가                                                 |
 | amount          |   Int    |   O   |   12   | 결제 금액                                                                                                                  |
 | goodsName       |  String  |   O   |   40   | 상품명                                                                                                                    |
-| cardQuota       |   Int    |   △   |   2    | 할부개월<br> 0:일시불, 2:2개월, 3:3개월   …<br>토스페이는 보내지 않습니다(보내면 `U143`). 그 외 결제수단은 필수                                           |
-| useShopInterest | Boolean  |   △   |   -    | 상점분담무이자 사용여부 (현재 false만 사용 가능)<br>false : 유이자<br>토스페이는 보내지 않습니다(보내면 `U143`). 그 외 결제수단은 필수                              |
+| cardQuota       |   Int    |   △   |   2    | 할부개월<br> 0:일시불, 2:2개월, 3:3개월   …<br>토스페이는 지원하지 않는 항목입니다. `0`이나 `false`도 보내지 말고 요청에서 빼 주세요(보내면 `U143`). 그 외 결제수단은 필수                                           |
+| useShopInterest | Boolean  |   △   |   -    | 상점분담무이자 사용여부 (현재 false만 사용 가능)<br>false : 유이자<br>토스페이는 지원하지 않는 항목입니다. `0`이나 `false`도 보내지 말고 요청에서 빼 주세요(보내면 `U143`). 그 외 결제수단은 필수                              |
 | mallUserId      | String   | △     | 20     | 상점에서 관리하는 사용자 아이디<br>네이버페이, 토스페이는 필수                                                                                   |
 | buyerName       |  String  |   　   |   30   | 구매자 이름                                                                                                                 |
 | buyerTel        |  String  |   　   |   20   | 구매자 전화번호<br>하이픈(-) 없이 숫자만   입력                                                                                         |
@@ -2831,7 +2831,7 @@ curl -X POST 'https://api.nicepay.co.kr/v1/payments/netcancel' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' \
 -d '{
-    "orderID" : "your-order-id"
+    "orderId" : "your-order-id"
 }'
 ```
 
