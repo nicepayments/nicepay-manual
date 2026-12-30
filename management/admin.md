@@ -144,6 +144,7 @@ API, 웹훅의 요청 응답 로그를 통해 빠른 디버깅
 <img src="../image/sandbox-webhook.svg" width="800px">  
 웹훅 등록 후 TEST호출 버튼을 클릭하면 등록된 `End-point`로 test 웹훅 전문이 전달 됩니다.  
 또한 등록된 `End-point`에서 웹훅 처리가 성공적으로 되었는지 체크가 가능 합니다.  
+TEST 전문의 `signature`는 가맹점 `SecretKey`로 검증되지 않습니다. 처리 방법은 [TEST 전문 처리](../api/hook.md#test-전문-처리)를 확인해주세요.  
 
 > 샌드박스에서는 실제 승인, 취소 웹훅이 발송되지 않습니다. [샌드박스에서 TEST할 수 있는 기능](../common/test.md#샌드박스에서-test할-수-있는-기능)을 확인해주세요.
 

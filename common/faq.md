@@ -48,6 +48,11 @@ U112는 취소 처리 결과가 아니라, 이미 접수된 취소 요청번호(
 `Response body`에 `"OK"` 문자열이 없으면 실패로 처리됩니다.  
 자세한 내용은 [웹훅 발송 흐름](../api/hook.md#웹훅-발송-흐름)을 확인해주세요.
 
+### TEST 전문의 signature 검증이 실패해요
+TEST 전문의 `signature`는 가맹점 `SecretKey`로 만든 값이 아니어서 검증하면 일치하지 않습니다.  
+`tid`가 `UTWEBHOOK`으로 시작하면 주문 처리를 하지 않고 `HTTPStatus 200`, `Content-Type: text/html`, 본문 `OK`로 응답해주세요.  
+자세한 내용은 [TEST 전문 처리](../api/hook.md#test-전문-처리)를 확인해주세요.
+
 ### TEST 호출에서 오류가 나요 (mallReserved 처리)
 TEST 호출로 받는 TEST 전문의 `mallReserved`는 비어 있을 수 있습니다.  
 `mallReserved`를 JSON으로 파싱하면, 값이 없거나 형식이 달라도 오류 없이 처리해주세요.  
