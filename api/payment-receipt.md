@@ -2,6 +2,63 @@
 
 # 현금영수증	
 
+## 현금영수증 연동 순서
+### Over-view
+<img src="../image/payment-receipt-flow.svg" width="800px">
+
+### 호출 순서
+현금성 결제 후 현금영수증을 별도로 발급할 때는 아래 순서로 호출 합니다. 네 단계 모두 가맹점 서버에서 호출 합니다.
+
+| 순서 | 언제 | API | 보내는 값 | 응답에서 쓰는 값 |
+|:----:|:-----|:----|:----------|:-----------------|
+| 1. [발급](#현금영수증-발급) | 현금성 결제 후 | `/v1/receipt` | orderId, amount, receiptType, receiptNo 등 | tid (저장) |
+| 2. [발급 결과 조회](#현금영수증-조회) | 발급 요청 성공 후 D+2일 | `/v1/receipt/{tid}` | 1의 tid | status, approveNo |
+| 3. [취소](#현금영수증-취소) | 발급한 현금영수증을 취소할 때 | `/v1/receipt/{tid}/cancel` | 1의 tid, orderId, reason | resultCode, balanceAmt |
+| 4. [취소 결과 조회](#현금영수증-조회) | 취소 요청 성공 후 D+2일 | `/v1/receipt/{tid}` | 1의 tid | cancels의 status |
+
+<br>
+
+> #### ⚠️ 중요
+> 발급, 취소 응답의 `resultCode` `0000`은 요청이 완료 되었다는 뜻 입니다. 국세청 처리 결과는 조회로 확인 합니다.  
+> 조회 응답의 `resultCode` `0000`은 조회가 성공했다는 뜻 입니다. 발급, 취소 결과는 `status`로 판정 합니다.  
+> D+2일은 영업일 기준 최대 시간간격 입니다.
+
+<br>
+
+### 발급 결과 판정
+취소를 요청하기 전에는 조회 응답의 `status`로 판정 합니다. `status`가 `issued`이면 `approveNo`가 국세청 발행번호 입니다.
+
+| status | 뜻 | 조치 |
+|:-------|:---|:-----|
+| issueRequested | 발급 접수 완료, 국세청 처리 전 | 나중에 다시 조회 합니다. |
+| issued | 국세청 발급 완료 | `approveNo`를 저장 합니다. |
+| issueFailed | 발급 실패 | 다시 발급하려면 새 `orderId`로 발급을 요청 합니다. |
+| issueReqCancelled | 국세청 접수 전에 발급 요청이 회수됨 | 다시 발급하려면 새 `orderId`로 발급을 요청 합니다. |
+
+<br>
+
+### 취소할 때 보내는 값
+
+| 구분 | cancelAmt | orderId | 금액 항목 |
+|:----:|:----------|:--------|:----------|
+| 전액취소 | 보내지 않습니다. | 필수 | 선택 |
+| 부분취소 | 취소할 금액 | 발급, 이전 부분취소와 다른 새 값 | supplyAmt, goodsVat, taxFreeAmt, serviceAmt 필수 |
+
+<br>
+
+### 취소 결과 판정
+취소를 요청한 뒤에는 조회 응답 `cancels` 배열의 항목마다 `status`를 확인 합니다. 부분취소를 여러 번 하면 항목이 여러 개 입니다.  
+조회에는 발급 요청 때 받은 tid를 사용 합니다.
+
+| cancels의 status | 뜻 |
+|:-----------------|:---|
+| cancelRequested | 취소 접수 완료, 국세청 처리 전 |
+| cancelled | 국세청 취소 완료 |
+| cancelFailed | 취소 실패 |
+| cancelReqCancelled | 국세청 접수 전에 취소 요청이 회수됨 |
+
+<br>
+
 ## 현금영수증 발급
 ### Over-view
 <img src="../image/payment-receipt-issue.svg" width="800px">
