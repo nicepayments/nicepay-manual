@@ -1217,6 +1217,13 @@ Server 승인 모델은 [빌링 결제창 호출](#server-승인-모델-빌링-�
 
 <br>
 
+### Server 승인 모델 결제창 화면
+신용카드 빌링 결제창의 예시 화면 입니다.
+
+<img src="../image/payment-subscribe-window-screen.png" width="360" style="border:0;border-radius:0" alt="신용카드 빌링 결제창 예시: 상품명, 0원, 카드번호, 유효기간, 식별정보, 이메일 입력과 등록하기 버튼">
+
+<br>
+
 ### 샘플 코드 (빌링 결제창 호출)
 
 ```html
@@ -1405,6 +1412,19 @@ Client 승인 모델은 [빌링 결제창 호출](#client-승인-모델-빌링-�
 > `isPay: true`로 연 결제창은 인증이 끝나면 첫 결제가 바로 승인 됩니다.  
 > 결제창의 버튼은 "등록하기"로 표시되므로, 결제창을 열기 전에 구매자에게 첫 결제 금액이 바로 청구된다고 안내해 주세요.  
 > 인증 거래번호(tid)로 [승인](../api/payment-window-server.md#승인) API(`/v1/payments/{tid}`)를 호출하면 `U174`로 거절 됩니다.
+
+<br>
+
+### Client 승인 모델 결제창 화면
+신용카드 빌링 결제창의 예시 화면 입니다. 첫 결제를 함께 해도 버튼은 "등록하기"로 표시 됩니다.
+
+**빌키 발급만 (0원)**
+
+<img src="../image/payment-subscribe-window-screen.png" width="360" style="border:0;border-radius:0" alt="빌키 발급만 하는 신용카드 빌링 결제창 예시: 금액 0원, 버튼 등록하기">
+
+**빌키 발급과 첫 결제 (1,000원)**
+
+<img src="../image/payment-subscribe-window-screen-pay.png" width="360" style="border:0;border-radius:0" alt="빌키 발급과 첫 결제를 함께 하는 신용카드 빌링 결제창 예시: 금액 1,000원, 버튼 등록하기">
 
 <br>
 
