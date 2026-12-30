@@ -624,6 +624,9 @@ Content-type: application/json
 등록된 빌키를  통해 `/v1/subscribe/{bid}/expire` API를 호출하면 빌키 삭제 처리가 됩니다.  
 삭제된 빌키는 복원과 💳 승인(결제)가 불가 합니다.  
 
+응답을 받지 못했으면, 같은 `bid`로 다시 요청합니다. 이때도 `orderId`는 새로 만들어 보냅니다.  
+`U115`가 응답되면 이미 삭제된 빌키입니다.  
+
 <br>
 
 ### 샘플 코드
@@ -660,7 +663,7 @@ Content-type: application/json;charset=utf-8
 ```
 | Parameter     | Type   | 필수 | Byte | 설명                                                          |
 |---------------|--------|------|------|---------------------------------------------------------------|
-| orderId       | String | O    | 64   | 상점 거래 고유번호<br>가맹점에서 관리하는 Unique한 주문번호 또는 결제번호           |
+| orderId       | String | O    | 64   | 상점 거래 고유번호<br>삭제 요청마다 새로 만든 고유한 번호를 보냅니다.<br>- 삭제할 빌키는 `bid`로 정해집니다.           |
 | reason        | String | △    | 100  | 삭제 사유<br>간편결제(카카오페이, 네이버페이, 토스페이)는 필수                                |
 | ediDate       | String | 　   | -    | 전문생성일시<br> ISO 8601 형식                                                 |
 | signData      | String | 　   | 256  | 위변조 검증 Data<br>생성규칙 : hex(sha256(orderId + bid +   ediDate + SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.     |
