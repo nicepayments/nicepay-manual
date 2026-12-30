@@ -3043,7 +3043,8 @@ Content-type: application/json
 > #### ⚠️ 중요
 > `Response body`에 "OK” 문자열이 없는 경우 실패로 처리되기 때문에 주의가 필요 합니다.  
 > [방화벽 정책](#방화벽-정책)을 통해 `Inbound IP` 를 제한하는 것을 권장하고 있습니다.   
-> 비즈니스 로직 처리 전 웹훅 전문에 포함된 위변조 검증값 `signature` 과 금액을 반드시 체크 해주세요.
+> 비즈니스 로직 처리 전 웹훅 전문에 포함된 위변조 검증값 `signature` 과 금액을 반드시 체크 해주세요.  
+> 단, TEST 전문의 `signature`는 이 방법으로 검증되지 않습니다. [TEST 전문 처리](../api/hook.md#test-전문-처리)를 확인해주세요.
 
 <br>
 
@@ -3066,6 +3067,7 @@ Content-type: application/json
 <img src="../image/sandbox-webhook.svg" width="800px">  
 웹훅 등록 후 TEST호출 버튼을 클릭하면 등록된 `End-point`로 test 웹훅 전문이 전달 됩니다.  
 또한 등록된 `End-point`에서 웹훅 처리가 성공적으로 되었는지 체크가 가능 합니다.  
+TEST 전문의 `signature`는 가맹점 `SecretKey`로 검증되지 않습니다. 처리 방법은 [TEST 전문 처리](../api/hook.md#test-전문-처리)를 확인해주세요.  
 
 <br>
 
@@ -3101,7 +3103,7 @@ Content-type: application/json;charset=utf-8
 | cancelledTid      | String  |  　  |  30  | 취소 거래 키<br>NICEPAY가 발행하는 취소 응답 TID (부분취소시 tid와 다른 값이 응답됨)<br>- 취소   요청건에 한하여 응답됨<br>- cancels 객체에서 현재 취소된 거래정보를 찾을 때 사용 하시면 됩니다.                                                  |
 | orderId           | String  |  O  |  64  | 상점 거래 고유번호                                                                                                                                                                        |
 | ediDate           | String  |  O  |  -   | 응답전문생성일시 ISO 8601 형식                                                                                                                                                              |
-| signature         | String  |  　  | 256  | 위변조 검증 데이터<br>- 유효한 거래건에 한하여 응답<br>- 생성규칙 :   hex(sha256(tid + amount + ediDate+ SecretKey))<br>- 데이터 유효성 검증을 위해, 가맹점 수준에서 비교하는 로직 구현 권고<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다. |
+| signature         | String  |  　  | 256  | 위변조 검증 데이터<br>- 유효한 거래건에 한하여 응답<br>- 생성규칙 :   hex(sha256(tid + amount + ediDate+ SecretKey))<br>- 데이터 유효성 검증을 위해, 가맹점 수준에서 비교하는 로직 구현 권고<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.<br>- TEST 전문은 [TEST 전문 처리](../api/hook.md#test-전문-처리) 참고 |
 | status            | String  |  O  |  20  | 결제 처리상태<br>paid:결제완료,   ready:준비됨, failed:결제실패, cancelled:취소됨, partialCancelled:부분 취소됨, expired:만료됨<br>['paid', 'ready', 'failed', 'cancelled', 'partialCancelled',   'expired']  |
 | paidAt            | String  |  O  |  -   | 결제완료시점 ISO 8601 형식<br>결제완료가 아닐 경우 0                                                                                                                                               |
 | failedAt          | String  |  O  |  -   | 결제실패시점 ISO 8601 형식<br>결제실패가 아닐 경우 0                                                                                                                                               |

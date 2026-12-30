@@ -43,6 +43,29 @@
 > 나이스페이먼츠에서 보내는 Content-Type은 application/json 타입이나, 가맹점에서 응답 시에는 Content-Type: text/html 타입으로 응답해주셔야 합니다.
 > [방화벽 정책](../common/preparations.md#방화벽-정책)을 통해 `Inbound IP` 를 제한하는 것을 권장하고 있습니다.   
 > 비즈니스 로직 처리 전 웹훅 전문에 포함된 위변조 검증값 `signature` 과 금액을 반드시 체크 해주세요.  
+> 단, TEST 전문의 `signature`는 이 방법으로 검증되지 않습니다. [TEST 전문 처리](#test-전문-처리)를 확인해주세요.  
+
+<br>
+
+## TEST 전문 처리
+웹훅 URL을 등록하거나 수정할 때와 가맹점관리자에서 [TEST 호출](../management/admin.md#test호출)을 할 때 TEST 전문이 전달됩니다.  
+TEST 전문의 `signature`는 가맹점 `SecretKey`로 만든 값이 아닙니다.  
+따라서 `signature` 생성규칙으로 검증하면 일치하지 않습니다.  
+
+TEST 전문의 값은 다음과 같습니다.
+
+- `tid`: `UTWEBHOOK`으로 시작합니다.
+- `amount`: `10000`입니다.
+- `status`, `payMethod`, `resultMsg`: 카드, 계좌이체, 가상계좌가 아닌 결제수단(예: 휴대폰)의 TEST 전문은 비어 있습니다.
+
+받은 전문은 다음 순서로 처리해주세요.
+
+1. `signature`를 검증하기 전에 `tid`가 `UTWEBHOOK`으로 시작하는지 확인합니다.
+2. `UTWEBHOOK`으로 시작하면 주문 처리(결제 완료, 상품 제공, 금액 반영)를 하지 않고 `HTTPStatus 200`, `Content-Type: text/html`, 본문 `OK`로 응답합니다.
+3. 그 밖의 전문은 `signature`와 금액을 검증한 뒤 처리합니다.
+
+> #### ⚠️ 중요
+> `tid`가 `UTWEBHOOK`으로 시작하는 전문은 서명이 검증되지 않은 전문입니다. 이 전문의 값으로 실제 거래를 처리하면 안 됩니다.
 
 <br>
 
@@ -60,7 +83,7 @@ Content-type: application/json;charset=utf-8
 | cancelledTid      | String  | 　   | 30   | 취소 거래 키<br>NICEPAY가 발행하는 취소 응답 TID (부분취소시 tid와 다른 값이 응답됨)<br>- 취소   요청건에 한하여 응답됨<br>- cancels 객체에서 현재 취소된 거래정보를 찾을 때 사용 하시면 됩니다.                                         |
 | orderId           | String  | O    | 64   | 상점 거래 고유번호                                                                                             |
 | ediDate           | String  | O    | -    | 응답전문생성일시 ISO 8601 형식                                                                                 |
-| signature         | String  | 　   | 256  | 위변조 검증 데이터<br>- 유효한 거래건에 한하여 응답<br>- 생성규칙 :   hex(sha256(tid + amount + ediDate+ SecretKey))<br>- 데이터 유효성 검증을 위해, 가맹점 수준에서 비교하는 로직 구현 권고<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.                                                      |
+| signature         | String  | 　   | 256  | 위변조 검증 데이터<br>- 유효한 거래건에 한하여 응답<br>- 생성규칙 :   hex(sha256(tid + amount + ediDate+ SecretKey))<br>- 데이터 유효성 검증을 위해, 가맹점 수준에서 비교하는 로직 구현 권고<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.<br>- TEST 전문은 [TEST 전문 처리](#test-전문-처리) 참고                                                      |
 | status            | String  | O    | 20   | 결제 처리상태<br>paid:결제완료,   ready:준비됨, failed:결제실패, cancelled:취소됨, partialCancelled:부분 취소됨, expired:만료됨<br>['paid', 'ready', 'failed', 'cancelled', 'partialCancelled',   'expired']                                      |
 | paidAt            | String  | O    | -    | 결제완료시점 ISO 8601 형식<br>결제완료가 아닐 경우 0                                                                                         |
 | failedAt          | String  | O    | -    | 결제실패시점 ISO 8601 형식<br>결제실패가 아닐 경우 0                                                                                         |
