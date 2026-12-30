@@ -2,6 +2,63 @@
 
 # 현금영수증	
 
+## 현금영수증 연동 순서
+### Over-view
+<img src="../image/payment-receipt-flow.svg" width="800px">
+
+### 호출 순서
+현금성 결제 후 현금영수증을 별도로 발급할 때는 아래 순서로 호출 합니다. 네 단계 모두 가맹점 서버에서 호출 합니다.
+
+| 순서 | 언제 | API | 보내는 값 | 응답에서 쓰는 값 |
+|:----:|:-----|:----|:----------|:-----------------|
+| 1. [발급](#현금영수증-발급) | 현금성 결제 후 | `/v1/receipt` | orderId, amount, receiptType, receiptNo 등 | tid (저장) |
+| 2. [발급 결과 조회](#현금영수증-조회) | 발급 요청 성공 후 D+2일 | `/v1/receipt/{tid}` | 1의 tid | status, approveNo |
+| 3. [취소](#현금영수증-취소) | 발급한 현금영수증을 취소할 때 | `/v1/receipt/{tid}/cancel` | 1의 tid, orderId, reason | resultCode, balanceAmt |
+| 4. [취소 결과 조회](#현금영수증-조회) | 취소 요청 성공 후 D+2일 | `/v1/receipt/{tid}` | 1의 tid | cancels의 status |
+
+<br>
+
+> #### ⚠️ 중요
+> 발급, 취소 응답의 `resultCode` `0000`은 요청이 완료 되었다는 뜻 입니다. 국세청 처리 결과는 조회로 확인 합니다.  
+> 조회 응답의 `resultCode` `0000`은 조회가 성공했다는 뜻 입니다. 발급, 취소 결과는 `status`로 판정 합니다.  
+> D+2일은 영업일 기준 최대 시간간격 입니다.
+
+<br>
+
+### 발급 결과 판정
+취소를 요청하기 전에는 조회 응답의 `status`로 판정 합니다. `status`가 `issued`이면 `approveNo`가 국세청 발행번호 입니다.
+
+| status | 뜻 | 조치 |
+|:-------|:---|:-----|
+| issueRequested | 발급 접수 완료, 국세청 처리 전 | 나중에 다시 조회 합니다. |
+| issued | 국세청 발급 완료 | `approveNo`를 저장 합니다. |
+| issueFailed | 발급 실패 | 다시 발급하려면 새 `orderId`로 발급을 요청 합니다. |
+| issueReqCancelled | 국세청 접수 전에 발급 요청이 회수됨 | 다시 발급하려면 새 `orderId`로 발급을 요청 합니다. |
+
+<br>
+
+### 취소할 때 보내는 값
+
+| 구분 | cancelAmt | orderId | 금액 항목 |
+|:----:|:----------|:--------|:----------|
+| 전액취소 | 보내지 않습니다. | 필수 | 선택 |
+| 부분취소 | 취소할 금액 | 발급, 이전 부분취소와 다른 새 값 | supplyAmt, goodsVat, taxFreeAmt, serviceAmt 필수 |
+
+<br>
+
+### 취소 결과 판정
+취소를 요청한 뒤에는 조회 응답 `cancels` 배열의 항목마다 `status`를 확인 합니다. 부분취소를 여러 번 하면 항목이 여러 개 입니다.  
+조회에는 발급 요청 때 받은 tid를 사용 합니다.
+
+| cancels의 status | 뜻 |
+|:-----------------|:---|
+| cancelRequested | 취소 접수 완료, 국세청 처리 전 |
+| cancelled | 국세청 취소 완료 |
+| cancelFailed | 취소 실패 |
+| cancelReqCancelled | 국세청 접수 전에 취소 요청이 회수됨 |
+
+<br>
+
 ## 현금영수증 발급
 ### Over-view
 <img src="../image/payment-receipt-issue.svg" width="800px">
@@ -203,20 +260,45 @@ Content-type: application/json;charset=utf-8
 
 ### 응답 명세 (Body)
 ``` bash
-POST
 Content-type: application/json
 ```
-| Parameter   | Type   | 필수 | Byte | 설명                                                                    |
-|-------------|--------|------|------|-------------------------------------------------------------------------|
-| resultCode  | String | O    | 4    | 결과코드<br>0000 : 성공 / 그외 실패                                                 |
-| resultMsg   | String | O    | 100  | 결과메시지                                                              |
-| tid         | String | O    | 30   | 취소 거래 키<br>NICEPAY 거래키 입니다.                                                  |
-| orderId     | String | O    | 64   | 상점 거래 고유번호                                                      |
-| cancelAmt   | Integer    | O    | 12   | 취소금액<br>취소 실패일 경우 0                                                      |
-| balanceAmt  | Integer    | O    | 12   | 취소 가능한 잔액<br>부분취소 거래인경우, 전체금액에서   현재까지 취소된 금액을 차감한 금액. |
-| cancelledAt | String | O    | -    | 취소시점<br>ISO 8601 형식<br>취소 실패일 경우 0                                                      |
-| approveNo   | String | 　   | 30   | 현금영수증 국세청 취소 승인번호<br> 취소 성공시 리턴됩니다.                                                 |
-| ediDate     | String |     | 14   | 응답전문생성일시<br>ISO 8601 형식                                                           |
-| signature   | String | 　   | 256  | 위변조 검증 데이터<br>- 유효한 거래건에   한하여 응답<br>- 생성규칙 :   hex(sha256(tid + orderId + ediDate+ SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.               |
+| Parameter | Type | 필수 | Byte | 설명 |
+|---|---|---|---|---|
+| resultCode | String | O | 4 | 결과코드<br>0000 : 성공 / 그외 실패 |
+| resultMsg | String | O | 100 | 결과메시지 |
+| tid | String | O | 30 | 현금영수증 발급 거래 키<br>NICEPAY 거래키 입니다. |
+| orderId | String | O | 64 | 발급 요청의 상점 거래 고유번호 |
+| ediDate | String | O | - | 응답전문생성일시<br>ISO 8601 형식 |
+| signature | String |  | 256 | 위변조 검증 데이터<br>- 유효한 거래건에 한하여 응답<br>- 생성규칙 : hex(sha256(tid + amount + ediDate + SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다. |
+| status | String | O | 20 | 발급 상태<br>issueRequested : 발급 접수 완료, 국세청 처리 전<br>issued : 국세청 발급 완료<br>issueFailed : 발급 실패<br>issueReqCancelled : 국세청 접수 전에 발급 요청이 회수됨<br>취소가 있으면 `cancelled` 또는 `partialCancelled`가 올 수 있습니다. 이 값으로 전액취소와 부분취소를 구분하지 않습니다.<br>취소 결과는 cancels의 status로 확인합니다. |
+| approvedAt | String | O | - | 발급시점<br>ISO 8601 형식 |
+| payMethod | String | O | 10 | 결제수단<br>cashrcpt : 현금영수증 |
+| amount | Integer | O | 12 | 현금영수증 발행금액 |
+| balanceAmt | Integer | O | 12 | 잔액<br>amount에서 cancels의 amount 합계를 차감한 금액 |
+| goodsName | String | O | 40 | 상품명 |
+| approveNo | String |  | 30 | 현금영수증 국세청 발행번호<br>발급 성공시 리턴됩니다. |
+| buyerName | String |  | 30 | 구매자 이름<br>일부 문자를 마스킹하여 응답합니다. |
+| buyerTel | String |  | 40 | 구매자 전화번호<br>일부 문자를 마스킹하여 응답합니다. |
+| buyerEmail | String |  | 60 | 구매자 이메일<br>일부 문자를 마스킹하여 응답합니다. |
+| receiptUrl | String | O | 200 | 매출전표 확인 URL |
+
+<br>
+
+### 취소 <img src="https://img.shields.io/badge/-Array-blueviolet"> <img src="https://img.shields.io/badge/-nullable-lightgrey">
+
+| Parameter | | Type | 필수 | Byte | 설명 |
+|---|---|---|---|---|---|
+| cancels | | Array | | | 취소/부분취소 내역<br>취소가 없으면 값이 없습니다. |
+| | tid | String | O | 30 | 취소 거래 키<br>NICEPAY 거래키 입니다. |
+| | amount | Integer | O | 12 | 취소금액 |
+| | status | String | O | 20 | 취소 상태<br>cancelRequested : 취소 접수 완료, 국세청 처리 전<br>cancelled : 국세청 취소 완료<br>cancelFailed : 취소 실패<br>cancelReqCancelled : 국세청 접수 전에 취소 요청이 회수됨 |
+| | cancelledAt | String | O | - | 취소시점<br>ISO 8601 형식 |
+| | receiptType | String | O | 20 | 현금영수증 발급 유형<br>individual : 개인 소득공제용<br>company : 사업자 지출증빙용 |
+| | approveNo | String |  | 30 | 현금영수증 국세청 취소 승인번호<br>취소 성공시 리턴됩니다. |
+| | supplyAmt | Integer |  | 12 | 취소금액 중 공급가액 |
+| | goodsVat | Integer |  | 12 | 취소금액 중 부가가치세 |
+| | taxFreeAmt | Integer |  | 12 | 취소금액 중 면세공급가액 |
+| | serviceAmt | Integer |  | 12 | 취소금액 중 봉사료 |
+| | receiptUrl | String | O | 200 | 취소에 대한 매출전표 확인 URL |
 
 [전체 문서 목록](../README.md)

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="664" viewBox="0 0 760 664">
+<rect x="0.5" y="0.5" width="759" height="663" rx="12" fill="#ffffff" stroke="#e3e8ee"/>
+<line x1="130" y1="58" x2="130" y2="646" stroke="#e3e8ee" stroke-width="2"/>
+<line x1="380" y1="58" x2="380" y2="646" stroke="#e3e8ee" stroke-width="2"/>
+<line x1="630" y1="58" x2="630" y2="646" stroke="#e3e8ee" stroke-width="2"/>
+<rect x="66.1" y="22" width="127.8" height="30" rx="15" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="130.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Client Browser</text>
+<rect x="343.4" y="22" width="73.2" height="30" rx="15" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="380.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Server</text>
+<rect x="591.4" y="22" width="77.1" height="30" rx="15" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="630.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Nicepay</text>
+<rect x="60" y="93" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="86.0" y="107.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 1</text>
+<text x="124.0" y="108.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">결제 화면을 띄우기 전</text>
+<line x1="134.0" y1="148" x2="379.0" y2="148" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M378.0,148.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="209.3" cy="163.0" r="8" fill="#1f5eff"/><text x="209.3" y="167.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="223.3" y="167.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">결제 화면 요청</text>
+<line x1="384.0" y1="148" x2="629.0" y2="148" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M628.0,148.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<text x="462.3" y="139.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="start"><tspan fill="#228403" font-weight="700">GET</tspan><tspan fill="#414552" dx="6">/v1/terms</tspan></text>
+<circle cx="474.6" cy="163.0" r="8" fill="#1f5eff"/><text x="474.6" y="167.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="488.6" y="167.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">약관 조회</text>
+<line x1="626.0" y1="197" x2="381.0" y2="197" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M382.0,197.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<text x="505.0" y="216.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="middle">약관 제목, 내용</text>
+<line x1="384.0" y1="262" x2="629.0" y2="262" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M628.0,262.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<text x="447.6" y="253.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="start"><tspan fill="#228403" font-weight="700">GET</tspan><tspan fill="#414552" dx="6">/v1/card/event</tspan></text>
+<circle cx="453.3" cy="277.0" r="8" fill="#1f5eff"/><text x="453.3" y="281.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="467.3" y="281.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">카드 이벤트 조회</text>
+<line x1="626.0" y1="311" x2="381.0" y2="311" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M382.0,311.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<text x="505.0" y="330.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="middle">카드사별 무이자 개월, 포인트 카드</text>
+<line x1="376.0" y1="360" x2="131.0" y2="360" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M132.0,360.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="172.3" cy="375.0" r="8" fill="#1f5eff"/><text x="172.3" y="379.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="186.3" y="379.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">약관, 카드사, 할부개월 표시</text>
+<rect x="60" y="408" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="86.0" y="422.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 2</text>
+<text x="124.0" y="423.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">카드사를 고를 때</text>
+<rect x="60" y="449" width="640" height="34" rx="8" fill="#f6f8fa" stroke="#e3e8ee" stroke-dasharray="4 4"/>
+<text x="380.0" y="470.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="400" fill="#414552" text-anchor="middle">받아 둔 카드 이벤트 응답에서 고른 카드사의 값을 표시 (API 재호출 없음)</text>
+<rect x="60" y="498" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="86.0" y="512.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 3</text>
+<text x="124.0" y="513.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">결제 요청</text>
+<line x1="134.0" y1="537" x2="379.0" y2="537" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M378.0,537.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="189.5" cy="552.0" r="8" fill="#1f5eff"/><text x="189.5" y="556.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="203.5" y="556.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">카드사, 할부개월 선택</text>
+<rect x="60" y="588" width="640" height="34" rx="8" fill="#f6f8fa" stroke="#e3e8ee" stroke-dasharray="4 4"/>
+<text x="380.0" y="609.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="400" fill="#414552" text-anchor="middle">고른 값을 cardCode, cardQuota 로 전달</text>
+</svg>

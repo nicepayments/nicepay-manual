@@ -48,6 +48,7 @@ hide:
 - [거래 조회](api/status-transaction.md)
 - [취소·환불·망취소](api/cancel.md)
 - [약관 조회](api/status-terms.md)
+- [카드 이벤트 조회](api/status-event.md)
 - [카드 무이자 조회](api/status-interest.md)
 
 </div>

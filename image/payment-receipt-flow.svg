@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="728" viewBox="0 0 760 728">
+<rect x="0.5" y="0.5" width="759" height="727" rx="12" fill="#ffffff" stroke="#e3e8ee"/>
+<line x1="180" y1="58" x2="180" y2="710" stroke="#e3e8ee" stroke-width="2"/>
+<line x1="480" y1="58" x2="480" y2="710" stroke="#e3e8ee" stroke-width="2"/>
+<rect x="143.4" y="22" width="73.2" height="30" rx="15" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="180.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Server</text>
+<rect x="441.4" y="22" width="77.1" height="30" rx="15" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="480.0" y="42.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="650" fill="#1a1f36" text-anchor="middle">Nicepay</text>
+<rect x="110" y="93" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="136.0" y="107.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 1</text>
+<text x="174.0" y="108.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">발급 요청</text>
+<line x1="184.0" y1="148" x2="479.0" y2="148" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M478.0,148.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<text x="279.5" y="139.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="start"><tspan fill="#0570de" font-weight="700">POST</tspan><tspan fill="#414552" dx="6">/v1/receipt</tspan></text>
+<circle cx="266.3" cy="163.0" r="8" fill="#1f5eff"/><text x="266.3" y="167.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="280.3" y="167.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">현금영수증 발급 요청</text>
+<line x1="476.0" y1="197" x2="181.0" y2="197" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M182.0,197.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="255.2" cy="212.0" r="8" fill="#1f5eff"/><text x="255.2" y="216.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="269.2" y="216.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">발급 요청 결과, tid 저장</text>
+<rect x="110" y="245" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="136.0" y="259.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 2</text>
+<text x="174.0" y="260.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">발급 결과 조회 (D+2일)</text>
+<line x1="184.0" y1="300" x2="479.0" y2="300" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M478.0,300.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<text x="266.2" y="291.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="start"><tspan fill="#228403" font-weight="700">GET</tspan><tspan fill="#414552" dx="6">/v1/receipt/{tid}</tspan></text>
+<circle cx="260.4" cy="315.0" r="8" fill="#1f5eff"/><text x="260.4" y="319.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="274.4" y="319.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">발급 요청의 tid로 조회</text>
+<line x1="476.0" y1="349" x2="181.0" y2="349" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M182.0,349.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="255.4" cy="364.0" r="8" fill="#1f5eff"/><text x="255.4" y="368.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="269.4" y="368.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">status, approveNo 확인</text>
+<rect x="110" y="397" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="136.0" y="411.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 3</text>
+<text x="174.0" y="412.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">취소 요청 (취소할 때만)</text>
+<line x1="184.0" y1="452" x2="479.0" y2="452" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M478.0,452.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<text x="242.3" y="443.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="start"><tspan fill="#0570de" font-weight="700">POST</tspan><tspan fill="#414552" dx="6">/v1/receipt/{tid}/cancel</tspan></text>
+<circle cx="260.4" cy="467.0" r="8" fill="#1f5eff"/><text x="260.4" y="471.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="274.4" y="471.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">발급 요청의 tid로 취소</text>
+<line x1="476.0" y1="501" x2="181.0" y2="501" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M182.0,501.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="284.3" cy="516.0" r="8" fill="#1f5eff"/><text x="284.3" y="520.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="298.3" y="520.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">취소 요청 결과</text>
+<rect x="110" y="549" width="52" height="20" rx="10" fill="#f6f8fa" stroke="#e3e8ee"/>
+<text x="136.0" y="563.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#8792a2" text-anchor="middle">STEP 4</text>
+<text x="174.0" y="564.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#1a1f36" text-anchor="start">취소 결과 조회 (D+2일)</text>
+<line x1="184.0" y1="604" x2="479.0" y2="604" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M478.0,604.0 l-7,-4.5 l0,9 z" fill="#414552"/>
+<text x="266.2" y="595.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="start"><tspan fill="#228403" font-weight="700">GET</tspan><tspan fill="#414552" dx="6">/v1/receipt/{tid}</tspan></text>
+<circle cx="260.4" cy="619.0" r="8" fill="#1f5eff"/><text x="260.4" y="623.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="274.4" y="623.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">발급 요청의 tid로 조회</text>
+<line x1="476.0" y1="653" x2="181.0" y2="653" stroke="#a3acb9" stroke-width="1.4"/>
+<path d="M182.0,653.0 l7,-4.5 l0,9 z" fill="#414552"/>
+<circle cx="256.8" cy="668.0" r="8" fill="#1f5eff"/><text x="256.8" y="672.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text x="270.8" y="672.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="start">cancels 의 status 확인</text>
+</svg>
