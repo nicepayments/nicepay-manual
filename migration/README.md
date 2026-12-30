@@ -1744,7 +1744,7 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/BIKYnicuntct2m2107272028532
 }'
 ```
 
-네이버페이, 토스페이 빌키는 `reason`을 함께 보냅니다.
+간편결제(카카오페이, 네이버페이, 토스페이) 빌키는 `reason`을 함께 보냅니다.
 
 ```bash
 curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/{bid}/expire' \
@@ -1771,7 +1771,7 @@ Content-type: application/json;charset=utf-8
 | Parameter     |  Type  | 필수  | Byte  | 설명                                                                                                                 |
 |:--------------|:------:|:---:|:-----:|:-------------------------------------------------------------------------------------------------------------------|
 | orderId       | String |  O  |  64   | 상점 거래 고유번호<br>가맹점에서 관리하는 Unique한 주문번호 또는 결제번호                                                                      |
-| reason        | String | △   | 100   | 삭제 사유<br>네이버페이, 토스페이는 필수                                                                                           |
+| reason        | String | △   | 100   | 삭제 사유<br>간편결제(카카오페이, 네이버페이, 토스페이)는 필수                                                                                           |
 | ediDate       | String |  　  |   -   | 전문생성일시<br> ISO 8601 형식                                                                                             |
 | signData      | String |  　  |  256  | 위변조 검증 Data<br>생성규칙 : hex(sha256(orderId + bid +   ediDate + SecretKey))<br>- SecretKey는 가맹점관리자에 로그인 하여 확인 가능합니다.  |
 | returnCharSet | String |  　  |  10   | 응답파라메터 인코딩 방식<br>가맹점 서버의 encoding 방식 전달<br>예시) utf-8(Default) / euc-kr                                             |	
