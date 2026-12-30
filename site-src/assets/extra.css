@@ -543,6 +543,11 @@ pre {
   border-radius: 0 0 8px 8px;
 }
 
+.md-typeset .highlight .hll {
+  background-color: transparent;
+  border-image: linear-gradient(var(--md-code-hl-color--light) 0 0) fill 0 / / 0 9999px 0 0;
+}
+
 .md-typeset .md-code__button {
   color: var(--nd-muted);
 }
