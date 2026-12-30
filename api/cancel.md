@@ -223,7 +223,7 @@ curl -X POST 'https://api.nicepay.co.kr/v1/payments/netcancel' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Basic YWYwZDExNjIzNmRmNDM3...' \
 -d '{
-    "orderID" : "your-order-id"
+    "orderId" : "your-order-id"
 }'
 ```
 
