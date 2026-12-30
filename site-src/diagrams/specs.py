@@ -228,6 +228,7 @@ SEQUENCES = {
             ("msg", msg(C, S, "최종 결과, bid 수신", num=3, dashed=True, small="signature, amount, orderId 체크")),
             bracket(S, "검증 후", "bid 저장", dot=True),
             ("msg", msg(S, C, "정기결제 등록 완료")),
+            ("note", "PC의 P026은 returnUrl 대신 fnError로 전달 (결과 미확인)"),
         ],
     },
     "payment-subscribe-billing": {

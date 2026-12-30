@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="799" viewBox="0 0 760 799">
-<rect x="0.5" y="0.5" width="759" height="798" rx="12" fill="#ffffff" stroke="#e3e8ee"/>
-<line x1="130" y1="58" x2="130" y2="765" stroke="#e3e8ee" stroke-width="2"/>
-<line x1="380" y1="58" x2="380" y2="765" stroke="#e3e8ee" stroke-width="2"/>
-<line x1="630" y1="58" x2="630" y2="765" stroke="#e3e8ee" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="851" viewBox="0 0 760 851">
+<rect x="0.5" y="0.5" width="759" height="850" rx="12" fill="#ffffff" stroke="#e3e8ee"/>
+<line x1="130" y1="58" x2="130" y2="817" stroke="#e3e8ee" stroke-width="2"/>
+<line x1="380" y1="58" x2="380" y2="817" stroke="#e3e8ee" stroke-width="2"/>
+<line x1="630" y1="58" x2="630" y2="817" stroke="#e3e8ee" stroke-width="2"/>
 <rect x="584" y="380" width="142" height="106" rx="10" fill="#f3f6ff" stroke="#1f5eff" stroke-opacity="0.55"/>
 <rect x="594" y="370" width="79" height="20" rx="10" fill="#1f5eff"/>
 <text x="633.7" y="384.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">isPay: true</text>
@@ -58,5 +58,7 @@
 <line x1="376.0" y1="708" x2="131.0" y2="708" stroke="#a3acb9" stroke-width="1.4"/>
 <path d="M132.0,708.0 l7,-4.5 l0,9 z" fill="#414552"/>
 <text x="255.0" y="727.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#414552" text-anchor="middle">정기결제 등록 완료</text>
-<text x="380.0" y="777.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="400" fill="#8792a2" text-anchor="middle">이후 빌키(bid)로 빌키승인, 빌키삭제 API를 호출합니다</text>
+<rect x="60" y="759" width="640" height="34" rx="8" fill="#f6f8fa" stroke="#e3e8ee" stroke-dasharray="4 4"/>
+<text x="380.0" y="780.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="400" fill="#414552" text-anchor="middle">PC의 P026은 returnUrl 대신 fnError로 전달 (결과 미확인)</text>
+<text x="380.0" y="829.0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="400" fill="#8792a2" text-anchor="middle">이후 빌키(bid)로 빌키승인, 빌키삭제 API를 호출합니다</text>
 </svg>
